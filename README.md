@@ -4,6 +4,8 @@
 
 My personal site, built as a gallery: one olive wall with six frames. You step into a frame to read that part, and step back out to the wall.
 
+**Live at https://amna-yahia.vercel.app**
+
 ## Stack
 
 - Next.js 15 (App Router), React 19, TypeScript in strict mode
@@ -74,4 +76,4 @@ Then open http://localhost:3000.
 
 ## Deploy
 
-Import the repo in [Vercel](https://vercel.com/new). It needs no configuration.
+Vercel builds every push to `main` and puts it live at https://amna-yahia.vercel.app. It needs no configuration.
