@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Amna Yahia | Software Engineer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236c7212'/%3E%3Cellipse cx='16' cy='16' rx='10.500' ry='12.500' fill='%23dcb87a'/%3E%3Cellipse cx='16' cy='16' rx='6.800' ry='8.800' fill='%239b0047'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&family=Tilt+Neon&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&text=%D8%A3%D9%85%D9%88%D9%86%D8%A9&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spot-full" viewBox="0 0 40 36"><path fill="currentColor" d="M20 3c7-1.600 14.500 3 16 10.400 1.400 7-1.600 15.200-8.600 18.200-6.600 2.800-15.700 1.500-20.600-3.900C2 22.400 2.300 13.400 7 8.400 10.200 5 15.400 4.100 20 3Z"/><path fill="#b78a4b" d="M19.500 11.500c4-.900 8.500 1.300 9.200 5.600.6 3.900-2.300 7.300-6.300 8-4.200.700-9.300-1.200-9.800-5.800-.5-4.200 3-7 6.900-7.800Z"/></symbol>
+  <symbol id="spot-open" viewBox="0 0 40 36"><path fill="none" stroke="currentColor" stroke-width="4.600" stroke-linecap="round" d="M16 5.500C9 7.500 5 13 6.200 19M10 26.500c4 4 10.500 5 15.500 3M31.500 25c3-4.500 3.200-10.500.300-15M27 6.600c-1.400-.8-3-1.300-4.600-1.400"/></symbol>
+  <symbol id="olive" viewBox="0 0 60 76"><path fill="none" stroke="#7a5a33" stroke-width="3.4" stroke-linecap="round" d="M33 13C33 8 36 4 41 2"/><path fill="var(--b)" d="M31 11c14-1 24 13 24 31S45 74 30 74 5 61 5 43 17 12 31 11Z"/><path fill="var(--a)" d="M30 13c12 0 20 12 20 27S42 68 29 68 8 57 8 41s10-28 22-28Z"/><path fill="var(--c)" d="M24 22c6-3 11 1 11 9s-5 17-11 18-9-6-8-13 3-11 8-14Z"/><path fill="var(--d)" d="M25 27c3-1 5 1 4 5s-3 8-6 8-3-4-2-7 2-5 4-6Z"/></symbol>
+  <symbol id="knot" viewBox="0 0 20 20"><circle cx="11" cy="12.500" r="7.200" fill="#0e080690"/><circle cx="10" cy="10" r="7.200" fill="#7c0039"/><path fill="none" stroke="#d6246f" stroke-width="2.600" stroke-linecap="round" d="M5.500 8.500c2.500-3 6.500-3.200 9-.5M4.800 12c3-3 7.500-3 10.400-.2M7.200 15c2-1.700 4.300-1.700 6.300 0"/></symbol>
+  <filter id="ink" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.600" result="d"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.100" result="w"/><feComposite in="d" in2="w" operator="in"/></filter>
+</svg>
+
+<!-- the pictures, as they hang on the wall -->
+<template id="art-about"><span class="art"><span class="medal"><img alt="" src="amna.webp"></span></span></template>
+<template id="art-experience"><span class="art sheet"><canvas class="print" data-src="svg/olive.svg" aria-hidden="true"></canvas></span></template>
+<template id="art-projects"><span class="art cover"><b>Projects</b><canvas class="print" data-src="svg/leopard.svg" aria-hidden="true"></canvas></span></template>
+<template id="art-beyond-frontend"><span class="art"><img class="late" alt="" referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cornelius_Norbertus_Gijsbrechts_-_Trompe_l%27oeil._The_Reverse_of_a_Framed_Painting_-_Google_Art_Project.jpg/1280px-Cornelius_Norbertus_Gijsbrechts_-_Trompe_l%27oeil._The_Reverse_of_a_Framed_Painting_-_Google_Art_Project.jpg" data-large="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cornelius_Norbertus_Gijsbrechts_-_Trompe_l%27oeil._The_Reverse_of_a_Framed_Painting_-_Google_Art_Project.jpg/3840px-Cornelius_Norbertus_Gijsbrechts_-_Trompe_l%27oeil._The_Reverse_of_a_Framed_Painting_-_Google_Art_Project.jpg"></span></template>
+<template id="art-skills"><span class="art"><canvas class="print" data-src="svg/zebra.svg" aria-hidden="true"></canvas></span></template>
+<template id="art-contact"><span class="art sign"><b>hello?</b></span></template>
+
+<div id="camera">
+  <div id="wall">
+    <div class="plaster"></div><div class="shade"></div><div class="dusk"></div>
+    <main class="scene">
+      <div class="floor" aria-hidden="true"></div>
+      <h1 class="name" aria-label="Amna Yahia"><span>AMNA</span> <span>YA<i>H</i>IA</span></h1>
+      <div class="card"><strong>Software Engineer, Cairo</strong><span class="long">Frontend is my specialty. I've also built several AI platform features end to end, down to the API and database.</span><em>Pick a frame and step inside.</em></div>
+      <nav aria-label="Gallery"><ul id="hang"></ul></nav>
+      <div class="bench"><span class="hide" aria-hidden="true"><canvas class="print" data-src="svg/cow.svg"></canvas></span><i></i><i></i><i></i><i></i>
+        <button class="book" data-open-works><span class="spine" aria-hidden="true"><canvas class="print" data-src="svg/scales.svg"></canvas></span><b>List of works</b></button></div>
+    </main>
+  </div>
+
+  <div id="layer" hidden>
+    <div class="bar">
+      <a class="back" href="#/"><span class="mini" aria-hidden="true"><i></i><canvas class="print"></canvas><svg viewBox="0 0 19 15"><path d="M18 7.500H2M8 1.500C6.700 4.500 4.600 6.500 1.500 7.500 4.600 8.500 6.700 10.500 8 13.500"/></svg></span><span class="tag">Back to the gallery</span></a>
+      <nav class="plan-box" aria-label="Gallery plan"><ul id="plan"></ul></nav>
+    </div>
+
+    <main>
+    <!-- PROJECTS -->
+    <section class="room projects" id="room-projects" aria-labelledby="h-projects">
+      <div class="picture" aria-hidden="true"></div>
+      <div class="scroll">
+        <header class="lead"><h1 id="h-projects" tabindex="-1" class="in">Projects</h1><p class="in" style="--d:1">One platform I work on every day, three business products I helped build, and the store builder I graduated with.</p></header>
+        <article class="page toruk">
+          <div>
+            <h2>TORUK</h2>
+            <dl class="label"><dt>AI agent platform</dt><dd>YOUXEL Technology, February 2026 to today</dd><dt>My role</dt><dd>Software Engineer, on a team</dd><dt>Medium</dt><dd>React, Material UI and Redux Toolkit. TypeScript, NestJS, TypeORM and PostgreSQL. SolidJS in the SDK.</dd></dl>
+          </div>
+          <div>
+            <p class="big">TORUK is a platform for building AI agents and putting them into the websites and tools people already use.</p>
+            <p class="prose">Several of my features go from the interface through to the API and the database. The largest of those is Squads, where several agents answer one request together. I moved the coordination from the browser to the server, so a long request can finish in the background and a dropped connection doesn't lose the answer.</p>
+          </div>
+          <table class="spots"><caption>What I built, and in which layer<small>A full spot: most of that layer is my work. A broken one: I wrote a smaller part, teammates wrote the rest.</small></caption>
+              <thead><tr><td></td><th scope="col">Interface</th><th scope="col">API</th><th scope="col">Database</th><th scope="col">AI</th><th scope="col">SDK</th><th scope="col">Release</th></tr></thead><tbody id="spots"></tbody></table>
+        </article>
+        <div class="page others">
+          <article class="o1"><h2>WorkHole</h2><p class="where">Workforce management. Cultiv Bureau, 2025 to 2026</p><p>Leave requests go to a team lead and HR for approval. I worked on those screens in Arabic and English, covering requests, balances and approvals, and on asset management.</p><p class="medium">Frontend. React, Redux Toolkit, React Query, Tailwind CSS</p></article>
+          <article class="o2"><h2>Rwafi</h2><p class="where">Business operations for the Saudi market. Cultiv Bureau, 2025</p><p>I built the responsive frontend in Arabic and English, with right-to-left layouts and role-based access.</p><p class="medium">Frontend. React, RTK Query, Tailwind CSS</p></article>
+          <article class="o3"><h2>TechTrax</h2><p class="where">Doctor management. Professional work, 2025</p><p>I built the scheduling system and its availability logic, and a dashboard with search, filters and server-side pagination.</p><p class="medium">Frontend. React, TypeScript, Material UI, React Query</p></article>
+          <article class="o4"><h2>SiteCraft</h2><p class="where">Graduation project. Cairo University, 2024 to 2025</p><p>A low-code store builder for small and medium businesses. I built the store templates and the configuration system that lets an owner change them.</p><p class="medium">Next.js, Tailwind CSS</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEYOND FRONTEND: written on the back of the painting, along one thread -->
+    <section class="room beyond" id="room-beyond-frontend" aria-labelledby="h-beyond">
+      <div class="scroll"><div class="reverse">
+        <div class="picture" aria-hidden="true"></div><div class="wash"></div>
+        <div class="canvas">
+          <svg class="thread" viewBox="0 0 1000 629" aria-hidden="true">
+            <defs><path id="run" d="M70 74C58 34 96 20 190 19C330 17 560 4 640 22C668 29 684 40 684 58C684 110 688 160 685 214C683 260 650 266 600 266C440 266 230 263 130 267C80 269 44 276 36 304C28 336 24 374 60 379C110 385 190 383 270 383C400 383 500 387 552 367C588 353 596 316 622 312C628 350 628 392 612 416C590 446 557 452 555 480C552 540 560 584 500 588C400 592 230 588 130 594C40 600 14 632 13 676"/>
+              <mask id="sew" maskUnits="userSpaceOnUse" x="-40" y="-20" width="1080" height="760"><path class="needle" pathLength="1" fill="none" stroke="#fff" stroke-width="26" d="M70 74C58 34 96 20 190 19C330 17 560 4 640 22C668 29 684 40 684 58C684 110 688 160 685 214C683 260 650 266 600 266C440 266 230 263 130 267C80 269 44 276 36 304C28 336 24 374 60 379C110 385 190 383 270 383C400 383 500 387 552 367C588 353 596 316 622 312C628 350 628 392 612 416C590 446 557 452 555 480C552 540 560 584 500 588C400 592 230 588 130 594C40 600 14 632 13 676"/></mask></defs>
+            <g mask="url(#sew)"><use href="#run" class="under"/><use href="#run" class="yarn"/><use href="#run" class="shine"/></g>
+          </svg>
+          <header class="in"><h1 id="h-beyond" tabindex="-1">Beyond frontend</h1><p>The interface is the front. This is the back. Follow the thread through the parts I built.</p></header>
+          <ol class="route">
+            <li class="s1 in" style="--d:1"><svg class="knot" aria-hidden="true"><use href="#knot"/></svg><h2>The server takes over</h2><p>Squads lets several agents answer one request together. I moved the coordination from the browser to NestJS services on the server, and wrote most of them and nearly all of their tests.</p></li>
+            <li class="s2 in" style="--d:3"><svg class="knot" aria-hidden="true"><use href="#knot"/></svg><h2>A manager agent makes a plan</h2><p>It asks if something is unclear. Then it splits the work between agents, passes it from one to the next, or compares their answers. If a part fails, the final answer says so. I wrote the planning, the background jobs and the services behind it.</p></li>
+            <li class="s3 in" style="--d:5"><svg class="knot" aria-hidden="true"><use href="#knot"/></svg><h2>The work keeps running</h2><p>It finishes in the background and streams back live. If the connection drops, the answer is still saved.</p></li>
+            <li class="s4 in" style="--d:7"><svg class="knot" aria-hidden="true"><use href="#knot"/></svg><h2>The database remembers</h2><p>I wrote PostgreSQL migrations for squad runs, AI model settings, conversation versions, and the access rules the server enforces for each member.</p></li>
+          </ol>
+        </div>
+        <div class="beam in" style="--d:9"><svg class="knot" aria-hidden="true"><use href="#knot"/></svg>
+          <div><h2>The SDK takes agents outside</h2><p>A client library and a chat widget that put an agent inside someone else's website. I'm the main contributor, and I built the pipeline that releases it.</p></div>
+          <ol class="stamps" aria-label="What the release pipeline does"><li><b>Tested</b> as a packed file</li><li><b>Published</b> to npm, that same file</li><li><b>Checked</b> that npm has it</li></ol></div>
+        <div data-end></div>
+      </div></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="room skills" id="room-skills" aria-labelledby="h-skills">
+      <div class="picture" aria-hidden="true"></div>
+      <div class="scroll"><div class="bands"><div class="title in"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#1b1714" d="M64 0L100 0L100 100L14 100C4 97 -3 88 3 76C12 60 38 50 50 32C57 21 61 10 64 0Z"/></svg><h1 id="h-skills" tabindex="-1">Skills</h1></div><div id="bands"></div></div></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="room experience" id="room-experience" aria-labelledby="h-experience">
+      <div class="picture" aria-hidden="true"></div>
+      <div class="scroll"><div class="years" data-end><h1 id="h-experience" tabindex="-1" class="in">Experience</h1>
+        <ol>
+          <li class="job in" style="--d:1"><span class="olive" aria-hidden="true"><svg style="--a:#9b0047;--b:#5b0a2d;--c:#c34d7c;--d:#e39ab6"><use href="#olive"/></svg></span><div><h2>YOUXEL Technology</h2><p class="when">Software Engineer, <span>February 2026 to today</span></p><p>I work on TORUK, a platform for building AI agents and putting them inside existing products.</p><ul><li>Built most of the current version of Squads, on the server and in the interface.</li><li>Built most of the AI model settings, from the database and API to the interface.</li><li>Main contributor to the SDK. I also built the pipeline that publishes it to npm.</li><li>Wrote the architecture guide our frontend follows.</li></ul></div></li>
+          <li class="job in" style="--d:2"><span class="olive" aria-hidden="true"><svg style="--a:#8a3a32;--b:#5b0a2d;--c:#a9803c;--d:#c9c07a"><use href="#olive"/></svg></span><div><h2>Cultiv Bureau</h2><p class="when">Frontend Developer, <span>July 2025 to February 2026</span></p><p>With React and Next.js I built dashboards, scheduling and business tools in Arabic and English, together with designers and backend engineers.</p></div></li>
+          <li class="job in" style="--d:3"><span class="olive" aria-hidden="true"><svg style="--a:#6c7212;--b:#40460f;--c:#979a4e;--d:#c7c69b"><use href="#olive"/></svg></span><div><h2>Cairo University</h2><p class="when">BSc in Information Systems, <span>2021 to 2025</span></p><p>Faculty of Computers and Artificial Intelligence. My graduation project was SiteCraft, a low-code store builder.</p></div></li>
+        </ol></div></div>
+    </section>
+
+    <!-- ABOUT: a leopard wall, one page, three covered buttons. Each print tells one thing -->
+    <section class="room about" id="room-about" aria-labelledby="h-about" data-print="leopard">
+      <div class="picture" aria-hidden="true"></div>
+      <p class="plate in"><b>Amona</b> <span lang="ar" dir="rtl">أمونة</span>, on leopard</p>
+      <div class="scroll"><div class="swatch" aria-hidden="true"><canvas class="cloth" data-print="python" data-src="svg/scales.svg" data-zoom="340" style="--lie:-2.4deg"></canvas><canvas class="cloth" data-print="zebra" data-src="svg/zebra.svg" data-zoom="520" style="--lie:-1.9deg"></canvas></div><div class="leaf">
+        <div class="placket" role="tablist" aria-label="Three short stories" aria-orientation="vertical">
+          <button role="tab" id="t-leopard" aria-controls="p-leopard" aria-selected="true" data-print="leopard"><i><canvas class="print" data-src="svg/mat.svg"></canvas></i><span class="vh">Leopard</span></button>
+          <button role="tab" id="t-python" aria-controls="p-python" aria-selected="false" tabindex="-1" data-print="python"><i><canvas class="print" data-src="svg/python.svg"></canvas></i><span class="vh">Snake</span></button>
+          <button role="tab" id="t-zebra" aria-controls="p-zebra" aria-selected="false" tabindex="-1" data-print="zebra"><i><canvas class="print" data-src="svg/zebra.svg"></canvas></i><span class="vh">Zebra</span></button>
+        </div>
+        <div class="says">
+          <p class="hint in">Three buttons. Press one.</p>
+          <div class="tell" role="tabpanel" id="p-leopard" aria-labelledby="t-leopard"><h1 id="h-about" tabindex="-1">Main character.<br>Also your software engineer.</h1><p>I'm Amna, from Cairo. I started with interfaces and didn't stop there. At YOUXEL I've taken several features of TORUK, an AI agent platform, down to the API, the database and the AI behind them.</p></div>
+          <div class="tell" role="tabpanel" id="p-python" aria-labelledby="t-python" hidden><h2>I was never going to have a beige website.</h2><p>Leopard print over minimalism. Golden hour over ring lights. A pool within reach, and a playlist that does what it should.</p></div>
+          <div class="tell" role="tabpanel" id="p-zebra" aria-labelledby="t-zebra" hidden><h2>Some things are black and white.</h2><p>One module, one job. If changing one behavior means editing unrelated files, the boundaries need another look. And if you have to ask how a feature works, I'm not done with it.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="room contact" id="room-contact" aria-labelledby="h-contact">
+      <div class="picture" aria-hidden="true"></div>
+      <div class="scroll"><div class="invite"><h1 id="h-contact" tabindex="-1" class="in">Have something interesting in mind?</h1><p class="then in" style="--d:1">Let's create something meaningful.</p>
+        <a class="mail in" style="--d:2" href="mailto:amnayahia26@gmail.com">amnayahia26@gmail.com</a>
+        <p class="side in" style="--d:3"><a href="https://www.linkedin.com/in/amna-yahia/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://github.com/amna-yahia" target="_blank" rel="noopener">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="#/contact" data-cv>Download CV</a></p>
+        <p class="open-to in" style="--d:4">Open to roles in Egypt, remote work and relocation.</p></div>
+        <div class="velvet" aria-hidden="true"></div></div>
+    </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="works" aria-labelledby="h-works"><div class="snake" aria-hidden="true"><canvas class="print" data-src="svg/python.svg"></canvas></div><div class="works"><form method="dialog"><button>Close</button></form><h2 id="h-works">List of works</h2>
+  <p>Where the frames and pictures on this wall come from. Four frames are museum pieces in the public domain, redrawn as vectors. The green one is drawn from scratch. Colors are adjusted to fit the wall.</p>
+  <table><thead><tr><th scope="col">Room</th><th scope="col">Frame</th><th scope="col">Picture</th></tr></thead><tbody id="works-rows"></tbody></table></div></dialog>
+
+<script>
+// Layers I worked in. 2 = most of it is mine, 1 = a smaller part is.
+const LAYERS = ['interface', 'API', 'database', 'AI', 'SDK', 'release'];
+const ROWS = [
+  ['Squads', 'Several agents answer one request together', 2, 2, 2, 2, 0, 0],
+  ['AI model settings', 'Which model powers each built-in feature', 2, 2, 2, 2, 0, 0],
+  ['Conversation versions', 'Edit a message, keep every version of the answer', 2, 2, 2, 0, 2, 0],
+  ['SDK and chat widget', "An agent inside someone else's website", 2, 0, 0, 0, 2, 2],
+  ['Publishing an agent', 'As a website widget, a branded app, an API endpoint or a webhook', 2, 1, 0, 0, 0, 0],
+  ['AI Functions', 'Write, test and version code an agent can call', 2, 0, 0, 0, 0, 0],
+  ['Knowledge', 'Choosing documents, splitting them, picking where they are stored and testing the search', 2, 0, 0, 0, 0, 0],
+  ['App configurations', 'What an AI app needs to know, and when each value is set', 2, 1, 0, 0, 1, 0],
+  ['Invitations and member access', 'Inviting many people at once, and what each member can open', 2, 1, 1, 0, 0, 0],
+];
+const MARK = ['', '<svg><use href="#spot-open"/></svg><span class="vh">partly mine</span>', '<svg><use href="#spot-full"/></svg><span class="vh">mostly mine</span>'];
+const said = (word, l, v) => { const names = LAYERS.filter((_, i) => l[i] === v); return names.length ? `<span class="said"><b>${word}</b> ${names.join(', ')}</span>` : ''; }; // phones get words in place of the grid
+document.getElementById('spots').innerHTML = ROWS.map(([n, d, ...l]) => `<tr><th scope="row"><div><b>${n}</b><span>${d}</span>${said('Mostly mine:', l, 2)}${said('Partly mine:', l, 1)}</div></th>${l.map(v => `<td>${MARK[v] || '<span class="vh">none</span>'}</td>`).join('')}</tr>`).join('');
+const SKILLS = [
+  ['Frontend', 'React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Material UI, SolidJS, right-to-left layouts'],
+  ['Backend', 'Node.js, NestJS, Express.js, Python, FastAPI, REST APIs, streaming (server-sent events), authentication'],
+  ['AI engineering', 'AI agents, multi-agent workflows, LLM features, agent publishing, document search interfaces (RAG), MCP, SDK development'],
+  ['Data', 'SQL, PostgreSQL, TypeORM, database migrations, MongoDB'],
+  ['State', 'React Query, RTK Query, Redux Toolkit'],
+  ['Practice', 'SOLID, OOP, design patterns, modular architecture, automated tests (Vitest, Jest), release pipelines, Git, Agile and Scrum'],
+  ['AI tools', 'Claude, Cursor, ChatGPT'],
+];
+const EDGE = ['M0 46C5 20 9 4 15 0L100 0L100 92C80 97 52 100 30 97C16 95 5 78 0 46Z', 'M0 60C3 34 8 6 13 2C40 7 74 4 100 0L100 95C70 100 40 96 22 99C10 100 3 84 0 60Z', 'M0 38C4 16 10 3 17 3C44 0 70 6 100 3L100 97C78 94 46 100 24 97C11 95 3 66 0 38Z'];
+document.getElementById('bands').innerHTML = SKILLS.map(([n, t], i) => `<div class="band ${i % 2 ? 'light-band' : ''} in" style="--d:${i + 1}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="${i % 2 ? '#eee5ce' : '#1b1714'}" d="${EDGE[i % 3]}"/></svg><h2>${n}</h2><p>${t}</p></div>`).join('');
+const WORKS = [
+  ['About me', 'Carved oak oval, about 1690. Rijksmuseum, BK-NM-9189. Public domain.', 'My portrait. The leopard behind it is drawn from a photo by Erik Mclean, Unsplash license. The two swatches are the snake and zebra prints below.'],
+  ['Experience', 'Gilded limewood with flowers and scrolls, about 1660. Rijksmuseum, SK-L-7057. Public domain.', 'Olea europæa, after Pierre-Joseph Redouté, early 1800s. New York Public Library. Public domain.'],
+  ['Projects', 'Gilded frame with a shell crest, about 1750. Rijksmuseum, BK-16077-A. Public domain. Sides shortened.', 'Leopard, drawn from a photo by Evija Martina. Unsplash license.'],
+  ['Beyond frontend', 'None. It hangs from a strap of python, drawn from a photo by David Clode. Unsplash license.', 'Cornelius Gijsbrechts, The Reverse of a Framed Painting, 1668 to 1672. SMK, Copenhagen. Public domain. The painting itself, not redrawn.'],
+  ['Skills', 'Carved and gilded limewood, about 1655. Rijksmuseum, SK-L-4009. Public domain. Darkened.', 'Zebra, drawn from a photo by Timothy Abraham. Unsplash license.'],
+  ['Contact', 'Green glaze and gold beads, drawn from scratch for this site.', 'Lettering. The olive velvet inside is drawn from scratch for this site.'],
+  ['Bench and book', 'None.', 'Cow hide, drawn from a photo by Wolfgang Hasselmann. Python, from a photo by David Clode. Unsplash license.'],
+];
+document.getElementById('works-rows').innerHTML = WORKS.map(([a, b, c]) => '<tr><th scope="row">' + a + '</th><td>' + b + '</td><td>' + c + '</td></tr>').join('');
+</script>
+<script src="gallery.js"></script>
+</body></html>
