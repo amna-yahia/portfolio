@@ -1,44 +1,40 @@
-type Role = {
-  company: string;
-  title: string;
+export type Stop = {
+  place: string;
+  role: string;
   period: string;
-  summary: string;
-  points: string[];
-  /** Optional pointer to a longer write-up elsewhere on the page. */
-  more?: { label: string; href: string };
+  text: string;
+  points?: string[];
+  /** The olives on the branch ripen over time: the newest one is the darkest. */
+  olive: "ripe" | "turning" | "green";
 };
 
-export const roles: Role[] = [
+/** Newest first. */
+export const experience: Stop[] = [
   {
-    company: "YOUXEL Technology",
-    title: "Software Engineer",
-    period: "Feb 2026 – Present",
-    summary:
-      "I work on TORUK, an AI platform for building AI agents, publishing them, and integrating them into existing systems.",
+    place: "YOUXEL Technology",
+    role: "Software Engineer",
+    period: "February 2026 to today",
+    text: "I work on TORUK, a platform for building AI agents and putting them inside existing products.",
     points: [
-      "Own features end to end.",
-      "Work on frontend architecture across TORUK Core, Connect, and the SDK.",
-      "Build agent publishing and deployment workflows.",
-      "Help bring AI capabilities into YOUXEL's other products.",
+      "Built most of today's Squads, the multi-agent feature, from server to interface.",
+      "Built most of the AI model settings, from the database and API to the interface.",
+      "Main contributor to the SDK. I also built the pipeline that publishes it to npm.",
+      "Wrote the architecture guide our frontend follows.",
     ],
-    more: { label: "Read the TORUK case study", href: "#toruk" },
+    olive: "ripe",
   },
   {
-    company: "Cultiv Bureau",
-    title: "Frontend Developer",
-    period: "Jul 2025 – Feb 2026",
-    summary:
-      "I developed responsive web applications with React, Next.js, TypeScript, and Tailwind CSS, working with designers and backend engineers.",
-    points: [
-      "Built dashboards, business management interfaces, scheduling workflows, and bilingual applications.",
-      "Worked on reusable components, API integrations, and maintainable frontend architecture.",
-    ],
-    more: { label: "See Rwafi and WorkHole", href: "#rwafi" },
+    place: "Cultiv Bureau",
+    role: "Frontend Developer",
+    period: "July 2025 to February 2026",
+    text: "With React and Next.js I built dashboards, scheduling and business tools in Arabic and English, together with designers and backend engineers.",
+    olive: "turning",
+  },
+  {
+    place: "Cairo University",
+    role: "BSc in Information Systems",
+    period: "2021 to 2025",
+    text: "Faculty of Computers and Artificial Intelligence. My graduation project was SiteCraft, a low-code store builder.",
+    olive: "green",
   },
 ];
-
-export const education = {
-  school: "Cairo University, Faculty of Computers and Artificial Intelligence",
-  degree: "BSc in Information Systems",
-  period: "2021 – 2025",
-} as const;

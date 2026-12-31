@@ -1,33 +1,26 @@
 export const profile = {
   name: "Amna Yahia",
-  firstName: "Amna",
-  lastName: "Yahia",
+  /** My nickname, in both alphabets. It's on the plate under the portrait. */
+  nickname: { latin: "Amona", arabic: "أمونة" },
   title: "Software Engineer",
-  /** What the title is backed by. Shown under it in the hero. */
-  focus: [
-    "AI-powered products",
-    "Full-stack development",
-    "Software architecture",
-  ],
-  location: "Cairo, Egypt",
-  intro:
-    "I build software products with a focus on AI integration, scalable architecture, and intuitive user experiences.",
+  city: "Cairo",
+  country: "Egypt",
   email: "amnayahia26@gmail.com",
   links: [
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/amna-yahia/",
-      handle: "in/amna-yahia",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/amna-yahia",
-      handle: "amna-yahia",
-    },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/amna-yahia/" },
+    { label: "GitHub", href: "https://github.com/amna-yahia" },
   ],
 } as const;
 
-export const contact = {
-  lead: "I'm open to software engineering roles in Egypt, remote work, and relocation abroad.",
-  body: "Send me an email, or find me on LinkedIn and GitHub.",
+/** The card on the wall, next to the frames. */
+export const wallCard = {
+  title: `${profile.title}, ${profile.city}`,
+  text: "Frontend is my specialty. I've also built several AI platform features end to end, down to the API and database.",
+  hint: "Pick a frame and step inside.",
+} as const;
+
+export const invitation = {
+  question: "Have something interesting in mind?",
+  answer: "Let's create something meaningful.",
+  openTo: "Open to roles in Egypt, remote work and relocation.",
 } as const;

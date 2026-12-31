@@ -1,0 +1,442 @@
+.projects {
+  --ground: var(--fuchsia);
+  --track: var(--espresso);
+}
+
+/* The page slides up like a sheet of paper. */
+.projects .page {
+  translate: 0 100vh;
+  transition: translate 0.3s ease-in;
+}
+
+.projects[data-settled] .page {
+  translate: 0 0;
+  transition: translate 1s 0.1s var(--slow);
+}
+
+.projects[data-settled] [data-part="scroll"] {
+  transition: none;
+}
+
+.lead {
+  min-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 130px clamp(20px, 5vw, 76px) 5vh;
+  color: var(--ivory);
+}
+
+.lead h1 {
+  padding-bottom: 0.1em;
+  font-size: clamp(4rem, 13vw, 13.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.lead p {
+  max-width: 33ch;
+  margin-top: clamp(30px, 3vw, 56px);
+  font-size: clamp(1.125rem, 1.6vw, 1.44rem);
+  line-height: 1.42;
+}
+
+.page {
+  background: var(--ivory);
+  padding: clamp(44px, 6vw, 92px) clamp(20px, 5vw, 76px);
+}
+
+.toruk {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 5vw, 84px);
+}
+
+.toruk h2 {
+  font-size: clamp(3.4rem, 7.4vw, 7.4rem);
+  line-height: 0.86;
+  color: var(--fuchsia);
+  letter-spacing: -0.015em;
+}
+
+.label {
+  margin-top: 26px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.label dt {
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.big {
+  font: 400 clamp(1.44rem, 2.1vw, 1.94rem)/1.3 var(--display);
+}
+
+.toruk .prose {
+  max-width: 64ch;
+  margin-top: 1.3em;
+}
+
+.spots {
+  grid-column: 1 / -1;
+  table-layout: fixed;
+  width: 100%;
+  margin-top: clamp(10px, 2vw, 30px);
+  border-collapse: collapse;
+  font-size: 1.03rem;
+}
+
+.spots caption {
+  text-wrap: balance;
+  padding-bottom: 14px;
+  text-align: left;
+  font: 400 1.625rem/1.2 var(--display);
+}
+
+.spots caption small {
+  display: block;
+  margin-top: 6px;
+  font: 400 1rem/1.45 var(--text);
+}
+
+.spots th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.spots thead th {
+  padding: 0 4px 8px;
+  text-align: center;
+  font-size: 0.94rem;
+}
+
+.spots tbody th {
+  padding: 9px 16px 9px 0;
+}
+
+.spots tbody th div {
+  display: grid;
+  grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr);
+  gap: 4px 22px;
+  align-items: baseline;
+}
+
+.spots tbody th div > b {
+  font: 400 1.25rem/1.25 var(--display);
+}
+
+.spots tbody th span {
+  color: #5b5347;
+  line-height: 1.35;
+}
+
+.spots tbody tr {
+  border-top: 1px solid #302b2533;
+}
+
+.spots thead td {
+  width: 52%;
+}
+
+.spots td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.spots svg {
+  width: 34px;
+  height: 30px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.spots .inWords {
+  display: none;
+}
+
+.others {
+  /* Of the pictures. */
+  --size: clamp(160px, 14.4vw, 250px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 84px) clamp(20px, 2.6vw, 40px);
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.others h2 {
+  font-size: clamp(2.4rem, 4.4vw, 4.4rem);
+}
+
+.others article p {
+  margin-top: 0.7em;
+  max-width: 52ch;
+}
+
+.others .context {
+  margin-top: 0.55em;
+  color: var(--gold-light);
+}
+
+.others .medium {
+  font-size: 1rem;
+  color: #cbbfa3;
+}
+
+/* The picture hangs beside the name, its top in line with the capitals. */
+.others > article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 2.4vw, 38px);
+}
+
+.others h2 {
+  margin-top: -0.12em;
+}
+
+.others > article:nth-of-type(1) {
+  grid-column: 1 / 8;
+}
+
+.others > article:nth-of-type(2) {
+  grid-column: 8 / 13;
+  padding-top: 5vw;
+}
+
+.others > article:nth-of-type(3) {
+  grid-column: 1 / 7;
+}
+
+.others > article:nth-of-type(4) {
+  grid-column: 7 / 13;
+  padding-top: 4vw;
+}
+
+.projects .wayOn {
+  display: flex;
+  background: var(--espresso);
+  color: var(--ivory);
+  border-top: 1px solid #e3c28840;
+  margin-top: -1px;
+}
+
+@media (max-height: 799px) {
+  /* A smaller plan, so it stays clear of the leopard's ear. */
+  .projects [data-part="plan"] {
+    --p: 1.17px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  /* Room for the way back beside the words. */
+  .lead,
+  .page,
+  .projects .wayOn {
+    padding-left: max(5vw, calc(var(--corner) + 60px));
+  }
+}
+
+@media (aspect-ratio > 1/1) and (max-height: 559px) {
+  .lead h1 {
+    font-size: 13vw;
+  }
+
+  .lead {
+    padding-top: 98px;
+  }
+}
+
+/* No room beside the picture: it hangs above the name. */
+@media (max-width: 1199px), (max-aspect-ratio: 1/1) {
+  .others {
+    --size: clamp(150px, 24vw, 230px);
+  }
+
+  .others > article {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .others h2 {
+    margin-top: 0;
+  }
+
+  .others > article:nth-of-type(odd) {
+    grid-column: 1 / 7;
+  }
+
+  .others > article:nth-of-type(even) {
+    grid-column: 7 / 13;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+  .spots thead td {
+    width: 42%;
+  }
+
+  .spots thead th {
+    padding-inline: 2px;
+    font-size: 0.875rem;
+  }
+
+  .spots tbody th div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .spots svg {
+    width: 29px;
+    height: 26px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 799px) {
+  .spots thead th {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .spots {
+    font-size: 0.94rem;
+  }
+
+  .spots thead,
+  .spots td {
+    display: none;
+  }
+
+  .spots tbody th {
+    display: block;
+    padding: 12px 0 13px;
+  }
+
+  .spots tbody th div {
+    display: block;
+  }
+
+  .spots tbody th div > b {
+    display: block;
+    font-size: 1.2rem;
+  }
+
+  .spots tbody th span {
+    display: block;
+  }
+
+  .spots .inWords {
+    display: block;
+    margin-top: 3px;
+    color: var(--espresso);
+  }
+
+  .spots .inWords b {
+    font-weight: 500;
+    color: var(--fuchsia);
+  }
+
+  .spots caption small {
+    display: none;
+  }
+}
+
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .toruk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column. The name stands beside its picture, the text runs below both. */
+  .others {
+    --size: 33vw;
+  }
+
+  .others > article:nth-of-type(n) {
+    grid-column: 1 / -1;
+    grid-template-columns: calc(var(--size) * 1.12) minmax(0, 1fr);
+    gap: 0 18px;
+    padding: 0;
+  }
+
+  .others > article > div:first-child {
+    grid-row: 1 / span 2;
+    justify-self: center;
+  }
+
+  .others > article > div:last-child {
+    display: contents;
+  }
+
+  .others h2 {
+    align-self: end;
+    font-size: clamp(1.8rem, 9.4vw, 2.6rem);
+  }
+
+  .others .context ~ p {
+    grid-column: 1 / -1;
+  }
+
+  .others .context + p {
+    margin-top: 1.1em;
+  }
+
+  .lead {
+    min-height: 78vh;
+    justify-content: flex-start;
+    padding-top: 104px;
+  }
+
+  .lead p {
+    margin-top: 0.9em;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .lead h1 {
+    font-size: 15vw;
+  }
+
+  .lead p {
+    max-width: 28ch; /* clear of the leopard's ear */
+    margin-top: 1.2em;
+    font-size: 1.32rem;
+  }
+
+  /* Two columns again. Pictures stand on one line, and names start on one. */
+  .others {
+    --size: clamp(150px, 24vw, 230px);
+  }
+
+  .others > article:nth-of-type(n) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: 24px;
+  }
+
+  .others > article:nth-of-type(odd) {
+    grid-column: 1 / 7;
+  }
+
+  .others > article:nth-of-type(even) {
+    grid-column: 7 / 13;
+  }
+
+  .others > article > div:first-child {
+    grid-row: auto;
+    align-self: end;
+    justify-self: start;
+  }
+
+  .others > article > div:last-child {
+    display: block;
+  }
+
+  .others h2 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+  }
+}

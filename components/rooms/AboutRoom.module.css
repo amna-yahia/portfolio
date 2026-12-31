@@ -1,0 +1,472 @@
+/* The wall is leopard and stays leopard. On the right a page with a fuchsia
+   placket: three covered buttons, three short stories. */
+.about {
+  --ground: #16110d;
+  /* Where the page is. */
+  --at: 6% 3.6% 6% 51%;
+}
+
+.about [data-part="bar"] {
+  bottom: 0;
+}
+
+/* The page of text has the usual corner. */
+.about [data-part="plan"] {
+  position: absolute;
+  left: var(--corner);
+  bottom: clamp(14px, 2vw, 28px);
+  --p: 1.17px;
+}
+
+.about [data-part="plan"] a > span {
+  right: auto;
+  left: 0;
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 8px;
+}
+
+.about [data-part="plan"] a > span::before {
+  inset: 100% 0 -10px;
+}
+
+.about [data-part="scroll"] {
+  overflow: clip;
+}
+
+.about[data-settled] [data-part="scroll"] {
+  transition: none;
+}
+
+/* Snake and zebra lie under the page, cut as swatches. A press brings one out. */
+.swatch {
+  position: absolute;
+  left: calc(-9.4% - 30px);
+  top: calc(-2.4% - 30px);
+  width: calc(111.6% + 60px);
+  height: calc(104.4% + 60px);
+  opacity: 0;
+  scale: 0.86;
+  transition: rotate 0.7s var(--slow), scale 0.7s var(--slow), opacity 0s 0.5s;
+}
+
+.swatch[data-worn] {
+  opacity: 1;
+  scale: 1;
+  rotate: var(--lie);
+  transition: rotate 0.9s var(--slow), scale 0.9s var(--slow), opacity 0s;
+}
+
+.plate {
+  position: absolute;
+  left: var(--rest-x);
+  top: calc(var(--rest-y) + var(--rest-height) * 0.392);
+  transform: translateX(-50%);
+  padding: 0.2em 1.6em 0.32em;
+  border-radius: 2px;
+  color: var(--espresso);
+  font: 400 clamp(1rem, 1.35vw, 1.3rem)/1.35 var(--display);
+  white-space: nowrap;
+  background:
+    radial-gradient(circle at 0.72em 50%, #6e4f24 0 0.12em, transparent 0.16em),
+    radial-gradient(circle at calc(100% - 0.72em) 50%, #6e4f24 0 0.12em, transparent 0.16em),
+    var(--brass);
+  box-shadow: 0 1px 0 #fff5 inset, 0 -1px 0 #6e4f2480 inset, 0 4px 10px #000b;
+}
+
+[data-inside]:not([data-placed]) .plate {
+  opacity: 0;
+}
+
+/* Without JavaScript the portrait hangs above the page, or beside it. */
+@media (scripting: none) {
+  [data-inside]:not([data-placed]) .about[data-open] [data-part="picture"] {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) and (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .about [data-part="art"] {
+    width: 51%;
+  }
+}
+
+.plate [lang="ar"] {
+  font-family: var(--arabic);
+  font-size: 1.04em;
+}
+
+.page,
+.swatches {
+  position: absolute;
+  inset: var(--at);
+  translate: 112% 0;
+  transition: translate 0.3s ease-in;
+}
+
+.about[data-settled] :is(.page, .swatches) {
+  translate: 0 0;
+  transition: translate 1s 0.06s var(--slow);
+}
+
+/* Ivory for the leopard, olive for the snake, espresso for the zebra. */
+.about[data-settled] .page {
+  transition: translate 1s 0.06s var(--slow), background-color 0.5s, color 0.3s;
+}
+
+.stories:not([data-story="leopard"]) .page {
+  color: var(--ivory);
+}
+
+.stories:not([data-story="leopard"]) .hint {
+  color: inherit;
+}
+
+.stories[data-story="snake"] .page {
+  background-color: #555a0e;
+}
+
+.stories[data-story="zebra"] .page {
+  background-color: var(--espresso);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: clamp(60px, 6vw, 104px) minmax(0, 1fr);
+  background: var(--ivory);
+  box-shadow: 0 0 0 4px #c89d5c, 0 0 0 6px #4c3312, 0 24px 60px #000b;
+  transition: translate 0.3s ease-in, background-color 0.5s, color 0.3s;
+}
+
+.page:focus {
+  outline: none;
+}
+
+.placket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  background:
+    linear-gradient(90deg, #0005, #0000 14% 84%, #0006),
+    var(--fuchsia);
+  box-shadow: 3px 0 9px #0006;
+}
+
+.placket::before,
+.placket::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 7px;
+  border-left: 2px dashed #ec9dbf;
+}
+
+.placket::after {
+  left: auto;
+  right: 7px;
+}
+
+.placket button {
+  position: relative;
+  flex: none;
+  width: clamp(44px, 4.3vw, 76px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--espresso);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #dcb87a, 0 0 0 3.5px #4c3312, 0 6px 9px #000b;
+  transition: scale 0.25s var(--slow), box-shadow 0.25s;
+}
+
+.placket button::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.placket button:hover {
+  scale: 1.07;
+}
+
+.placket button[aria-selected="true"] {
+  scale: 0.9;
+  box-shadow: 0 0 0 3px var(--ivory), 0 0 0 5px #4c3312, 0 2px 3px #000b;
+}
+
+.placket i {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.placket i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #fff9, #fff0 40%);
+  box-shadow: inset 0 -0.5em 0.8em #000b, inset 0 0.2em 0.4em #fff6;
+}
+
+.placket .print {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--zoom);
+  height: auto;
+}
+
+.words {
+  position: relative;
+  container-type: size;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden auto;
+  padding: clamp(10px, 3.4vh, 38px) clamp(18px, 3.4vw, 64px);
+  scrollbar-width: thin;
+}
+
+.hint {
+  grid-row: 1;
+  color: var(--fuchsia);
+  font-weight: 500;
+}
+
+.story {
+  grid-row: 2;
+  align-self: center;
+  padding: 1em 0 9cqh;
+}
+
+.story[hidden] {
+  display: none;
+}
+
+.about[data-settled] .story {
+  animation: turn 0.5s var(--slow) both;
+}
+
+@keyframes turn {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.story :is(h1, h2) {
+  font-size: clamp(1.5rem, min(11.6cqw, 11cqh), 5.6rem);
+  line-height: 1.01;
+  letter-spacing: -0.008em;
+}
+
+.story p {
+  max-width: 33em;
+  margin-top: 0.9em;
+  font-size: clamp(0.98rem, min(3.7cqw, 4.2cqh), 1.5rem);
+  line-height: 1.45;
+}
+
+@container (min-height: 470px) {
+  .story h2 {
+    font-size: clamp(1.5rem, min(14.6cqw, 14cqh), 7rem);
+  }
+}
+
+@container (max-height: 229px) {
+  .hint {
+    display: none;
+  }
+}
+
+@container (max-height: 380px) {
+  .story {
+    padding: 0 0 0.5em;
+  }
+
+  .story :is(h1, h2) {
+    font-size: clamp(1.3rem, min(8.2cqw, 9.4cqh), 3rem);
+  }
+
+  .story p {
+    margin-top: 0.5em;
+    line-height: 1.38;
+  }
+}
+
+@media (max-width: 1039px) and (max-height: 699px) {
+  .about [data-part="plan"] {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .about {
+    --at: 50% 14px 14px;
+  }
+
+  .page,
+  .swatches {
+    translate: 0 112%;
+  }
+
+  .swatch {
+    left: calc(-1% - 30px);
+    top: calc(-5% - 30px);
+    width: calc(102% + 60px);
+    height: calc(103% + 60px);
+  }
+
+  .page {
+    grid-template: 66px minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .placket {
+    flex-direction: row;
+    background: linear-gradient(#0005, #0000 14% 84%, #0006), var(--fuchsia);
+    box-shadow: 0 3px 9px #0006;
+  }
+
+  .placket::before,
+  .placket::after {
+    left: 9px;
+    right: 9px;
+    top: 6px;
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dashed #ec9dbf;
+  }
+
+  .placket::after {
+    top: auto;
+    bottom: 6px;
+  }
+
+  .placket button {
+    width: 46px;
+  }
+
+  .words {
+    padding: 14px 20px 12px;
+  }
+
+  .story {
+    padding: 0 0 0.7em;
+  }
+
+  .story :is(h1, h2) {
+    font-size: clamp(1.5rem, min(9.6cqw, 13.5cqh), 4.2rem);
+  }
+
+  .story p {
+    font-size: clamp(1.03rem, min(4.9cqw, 7cqh), 1.55rem);
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 639px) and (aspect-ratio > 4/3) {
+  .about {
+    --at: 4% 2.6% 4% 45%;
+  }
+
+  .page {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+
+  .words {
+    padding: 6px 12px;
+  }
+
+  .story {
+    padding: 0;
+  }
+
+  .story :is(h1, h2) {
+    font-size: clamp(1.05rem, min(7.4cqw, 9cqh), 1.6rem);
+  }
+
+  .story p {
+    margin-top: 0.4em;
+    font-size: clamp(0.9rem, min(4.7cqw, 5.6cqh), 1rem);
+    line-height: 1.34;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .plate {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) and (max-height: 699px) and (max-aspect-ratio: 4/3) {
+  .about {
+    --at: 46% 10px 10px;
+  }
+
+  .page {
+    grid-template-rows: 58px minmax(0, 1fr);
+  }
+
+  .placket button {
+    width: 42px;
+  }
+
+  .words {
+    padding: 10px 16px 8px;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .story {
+    padding: 0;
+  }
+
+  .story :is(h1, h2) {
+    font-size: clamp(1.3rem, min(8.6cqw, 12cqh), 2rem);
+  }
+
+  .story p {
+    margin-top: 0.6em;
+    font-size: clamp(0.94rem, min(4.7cqw, 7cqh), 1.1rem);
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .about {
+    --at: 50% 8% 4%;
+  }
+
+  .page {
+    grid-template-rows: min(88px, 8.6vh) minmax(0, 1fr);
+  }
+
+  .story :is(h1, h2) {
+    font-size: clamp(1.5rem, min(9cqw, 13.5cqh), 4.2rem);
+  }
+
+  .story p {
+    font-size: clamp(1.03rem, min(4.5cqw, 7cqh), 1.55rem);
+  }
+
+  .placket button {
+    width: 62px;
+  }
+
+  .words {
+    padding: min(26px, 2vh) 48px min(22px, 1.6vh);
+  }
+
+  .plate {
+    font-size: 1.25rem;
+  }
+}

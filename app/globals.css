@@ -1,430 +1,160 @@
-/* ==========================================================================
-   Tokens
-   ========================================================================== */
 :root {
-  /* palette */
-  --cream: #f2e7d0; /* page */
-  --paper: #faf1dd; /* raised surfaces */
-  --black: #1c1510; /* ink */
-  --soft: #6e5b44; /* secondary text, 5.3:1 on cream */
-  --amber: #d9a441; /* cheetah base, decoration only */
-  --amber-deep: #8a5718; /* amber for small text, 4.9:1 on cream */
-  --pink: #d6336c; /* the loud one: large type, rules, shadows */
-  --pink-deep: #a81f50; /* pink for small text and small-text fills, 5.7:1 on cream */
+  --olive: #6c7212;
+  --fuchsia: #9b0047;
+  --ivory: #eee5ce;
+  --espresso: #302b25;
+  --gold: #b78a4b;
+  --moss: #69764c;
+  --gold-light: #e3c288;
 
-  /* type */
-  --display: var(--font-fraunces), Georgia, serif;
-  --display-italic: var(--font-fraunces-italic), Georgia, serif;
-  --loud: var(--font-shrikhand), var(--font-fraunces), Georgia, serif;
-  --hand: var(--font-caveat), "Segoe Script", cursive;
-  --body: var(--font-karla), "Segoe UI", Arial, sans-serif;
+  --display: var(--font-gloock), "Bodoni 72", Didot, serif;
+  --text: var(--font-jost), "Futura PT", Futura, system-ui, sans-serif;
+  --neon: var(--font-tilt-neon), var(--font-jost), sans-serif;
+  --arabic: var(--font-aref-ruqaa), "Amiri", serif;
 
-  /* layout */
-  --wrap: 1120px;
-  --gutter: clamp(20px, 5vw, 32px);
-  --section-gap: clamp(72px, 10vw, 128px);
-  --measure: 62ch;
-  --radius: 20px;
+  /* The wall is measured in units of its own, so it fits every window.
+     Under 350px high it keeps its size and scrolls. */
+  --h: max(1vh, 3.5px);
+  /* One wall unit. In a 16:10 window the wall is 100 wide and 62.5 high. */
+  --u: min(1vw, 1.6 * var(--h));
+  /* In a wide, low window the frames spread out instead of leaving empty sides. */
+  --ux: min(1vw, 1.24 * var(--u));
+  /* How much taller than 16:10 the window is: 0 there, 1vw when it is square.
+     Frames grow and move apart with it. */
+  --e: clamp(0px, (var(--h) - 0.625vw) / 0.375, 1vw);
+  /* What is left over when it is taller than wide. */
+  --s: max(0px, 100 * var(--h) - 100vw);
+  --label: max(0.8125rem, calc(1.02 * var(--u) + 0.3 * var(--e)));
+  --gap: calc(1 * var(--u));
 
-  /* offset shadows for the project cards: ink on the grid, pink on the case study */
-  --shadow: 6px 6px 0 var(--black);
-  --shadow-pink: 8px 8px 0 var(--pink);
+  /* Every label is an engraved brass plate with two rivets. */
+  --brass: linear-gradient(98deg, #c39858, #ecd09c 32%, #c89d5c 58%, #dcb87a 84%, #b78a4b);
+  --plate:
+    radial-gradient(circle at 0.62em 50%, #6e4f24 0 0.13em, transparent 0.17em),
+    radial-gradient(circle at calc(100% - 0.62em) 50%, #6e4f24 0 0.13em, transparent 0.17em),
+    var(--brass);
+  --plate-edge:
+    0 1px 0 #fff3 inset,
+    0 -1px 0 #6e4f2480 inset,
+    1px 3px 6px #0009;
 
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  /* cheetah tile */
-  --cheetah: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23D9A441'/%3E%3Cg fill='%23C88A2E'%3E%3Cellipse cx='22' cy='24' rx='11' ry='9'/%3E%3Cellipse cx='75' cy='16' rx='10' ry='8'/%3E%3Cellipse cx='104' cy='52' rx='11' ry='9'/%3E%3Cellipse cx='48' cy='62' rx='12' ry='10'/%3E%3Cellipse cx='14' cy='84' rx='10' ry='9'/%3E%3Cellipse cx='70' cy='100' rx='11' ry='9'/%3E%3Cellipse cx='108' cy='104' rx='9' ry='8'/%3E%3C/g%3E%3Cg fill='%232A1C0E'%3E%3Cpath d='M12 18 q6 -8 16 -4 l-3 5 q-7 -3 -10 2z'/%3E%3Cpath d='M30 28 q4 6 -3 10 l-4 -4 q5 -2 4 -7z'/%3E%3Cpath d='M64 10 q8 -4 14 2 l-4 4 q-5 -4 -9 -2z'/%3E%3Cpath d='M82 22 q2 7 -6 8 l-1 -5 q5 -1 4 -5z'/%3E%3Cpath d='M94 44 q7 -6 15 0 l-3 5 q-6 -4 -10 -1z'/%3E%3Cpath d='M112 60 q0 8 -8 8 l0 -6 q5 0 5 -4z'/%3E%3Cpath d='M36 54 q7 -7 16 -2 l-3 5 q-7 -3 -10 1z'/%3E%3Cpath d='M56 68 q3 7 -5 10 l-3 -5 q6 -2 5 -6z'/%3E%3Cpath d='M4 76 q6 -6 14 -2 l-3 5 q-6 -3 -8 1z'/%3E%3Cpath d='M24 92 q2 7 -6 9 l-2 -5 q6 -2 5 -6z'/%3E%3Cpath d='M58 92 q7 -6 15 -1 l-3 5 q-6 -3 -9 0z'/%3E%3Cpath d='M80 108 q1 6 -7 7 l-1 -5 q5 -1 5 -4z'/%3E%3Cpath d='M98 96 q7 -5 13 0 l-3 4 q-5 -3 -8 0z'/%3E%3Ccircle cx='42' cy='14' r='3'/%3E%3Ccircle cx='94' cy='30' r='3'/%3E%3Ccircle cx='10' cy='50' r='3'/%3E%3Ccircle cx='70' cy='44' r='3'/%3E%3Ccircle cx='30' cy='72' r='3'/%3E%3Ccircle cx='90' cy='76' r='3'/%3E%3Ccircle cx='46' cy='108' r='3'/%3E%3Ccircle cx='116' cy='84' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  /* zebra tile */
-  --zebra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23F2E7D0'/%3E%3Cg stroke='%231C1510' stroke-width='13' fill='none' stroke-linecap='round'%3E%3Cpath d='M-10 20 q35 -14 70 0 t80 -2'/%3E%3Cpath d='M-10 58 q40 16 75 2 t75 4'/%3E%3Cpath d='M-10 96 q35 -14 70 0 t80 -2'/%3E%3Cpath d='M-10 134 q40 14 75 0 t75 2'/%3E%3C/g%3E%3C/svg%3E");
-  /* paper grain, painted once into the page background */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* four-point star: timeline markers */
-  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z' fill='%23D6336C'/%3E%3C/svg%3E");
+  --slow: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
-*,
-*::before,
-*::after {
+@supports (height: 1dvh) {
+  :root {
+    --h: max(1dvh, 3.5px);
+  }
+}
+
+* {
   box-sizing: border-box;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  /* Matches the sticky section headings, so a heading and the content
-     beside it land level after a jump. */
-  scroll-padding-top: 40px;
-  /* Anything scrolled into view, including by keyboard focus, stops above
-     the floating section nav instead of underneath it. */
-  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+html,
+body {
+  height: 100%;
+  margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+html {
+  /* An iPhone held sideways would enlarge some paragraphs and not others. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* On a large screen the words grow with the pictures. It starts at about 1800 by 915. */
+@media (aspect-ratio > 1/1) {
   html {
-    scroll-behavior: smooth;
+    font-size: clamp(100%, min(0.9vw, 1.75vh), 150%);
   }
 }
 
 body {
-  margin: 0;
-  background-color: var(--cream);
-  background-image: var(--grain);
-  color: var(--black);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  overflow: hidden;
+  background: #2b2e07;
+  color: var(--espresso);
+  font: 400 1.0625rem/1.55 var(--text);
   -webkit-font-smoothing: antialiased;
 }
 
-/* The cheetah scrollbar. Chromium stops reading the ::-webkit-scrollbar rules
-   as soon as scrollbar-color is set, so the plain colours are only offered to
-   browsers that have nothing else (Firefox). */
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-color: var(--amber-deep) var(--cream);
-  }
-}
-::-webkit-scrollbar {
-  width: 15px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--cream);
-  border-left: 1.5px solid var(--black);
-}
-::-webkit-scrollbar-thumb {
-  background-image: var(--cheetah);
-  background-size: 70px;
-  border: 2px solid var(--black);
-  border-radius: 99px;
-}
-
-::selection {
-  background: var(--pink-deep);
-  color: var(--cream);
+img {
+  display: block;
+  max-width: none;
 }
 
 h1,
 h2,
 h3,
-h4,
-h5,
-h6,
 p,
 ul,
 ol,
 dl,
-dd,
-figure {
+dd {
   margin: 0;
+  padding: 0;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-wrap: balance;
-}
-
-/* Safari stops announcing a list as a list once its markers are gone. The
-   lists that still read as lists carry role="list" in the markup. */
 ul,
 ol {
-  padding: 0;
   list-style: none;
 }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* No single word left alone on a last line. */
+p,
+li,
+dd,
+td,
+th {
+  text-wrap: pretty;
+}
+
+h1:focus {
+  outline: none;
 }
 
 a {
   color: inherit;
 }
 
-:focus-visible {
-  outline: 3px solid var(--pink-deep);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Inline text links: ink text, pink underline. */
-.link {
-  text-decoration: underline;
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s, color 0.15s;
-}
-.link:hover {
-  color: var(--pink-deep);
-  text-decoration-color: currentColor;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 100;
-  padding: 10px 16px;
-  background: var(--black);
-  color: var(--cream);
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-.skip-link:focus-visible {
-  transform: none;
-  outline-color: var(--pink);
+:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 4px;
 }
 
-/* ==========================================================================
-   Layout
-   ========================================================================== */
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  /* The page runs edge to edge on phones with a notch, so the gutter grows
-     to clear it when the phone is held sideways. */
-  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
-    max(var(--gutter), env(safe-area-inset-right, 0px));
-}
-
-.section {
-  position: relative;
-  padding-block: var(--section-gap);
-  /* Decorations may hang past the edge; they must never widen the page. */
-  overflow-x: clip;
-}
-/* Sections sit back to back, so only the first of a run needs its top gap. */
-.section + .section {
-  padding-top: 0;
-}
-
-/* Heading on the left, content on the right. Stacks below 900px. */
-.split {
-  display: grid;
-  gap: 32px;
-}
-@media (min-width: 900px) {
-  .split {
-    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-    gap: 64px;
-    align-items: start;
-  }
-  .split > .sec-head {
-    position: sticky;
-    top: 40px;
+@media (min-width: 760px) and (max-height: 639px), (min-width: 640px) and (max-width: 759px) and (aspect-ratio > 1/1), (min-width: 760px) and (max-width: 1099px) and (max-height: 679px) {
+  :root {
+    --label: max(0.75rem, 1.02 * var(--u));
+    --gap: calc(0.5 * var(--u));
   }
 }
 
-/* ==========================================================================
-   Type
-   ========================================================================== */
-.sec-head h2 {
-  font-family: var(--loud);
-  font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.9rem);
-  line-height: 1.05;
-}
-.sec-head h2 .dot {
-  color: var(--pink);
-}
-.sec-sub {
-  margin-top: 12px;
-  max-width: 34ch;
-  font-family: var(--display-italic);
-  font-style: italic;
-  font-size: 1.1rem;
-  line-height: 1.45;
-  color: var(--soft);
-}
-
-/* Small uppercase label: the hero focus line, project eyebrows, sub-headings
-   inside cards. */
-.label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--amber-deep);
-}
-
-/* Handwritten notes. Used sparingly: dates, captions, one or two asides. */
-.hand {
-  font-family: var(--hand);
-  font-weight: 700;
-  font-size: 1.3rem;
-  line-height: 1.2;
-  color: var(--pink-deep);
-}
-
-/* ==========================================================================
-   Shared pieces
-   ========================================================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 26px;
-  border: 1.5px solid var(--black);
-  border-radius: 999px;
-  font-family: var(--body);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-}
-.btn:hover {
-  transform: translate(-1px, -2px);
-}
-.btn:active {
-  transform: translate(2px, 2px);
-}
-.btn.solid {
-  background: var(--black);
-  color: var(--cream);
-  box-shadow: 4px 4px 0 var(--pink);
-}
-.btn.solid:hover {
-  box-shadow: 6px 7px 0 var(--pink);
-}
-.btn.solid:active {
-  box-shadow: 1px 1px 0 var(--pink);
-}
-.btn.ghost {
-  background: var(--paper);
-  color: var(--black);
-  box-shadow: 4px 4px 0 var(--amber);
-}
-.btn.ghost:hover {
-  box-shadow: 6px 7px 0 var(--amber);
-}
-.btn.ghost:active {
-  box-shadow: 1px 1px 0 var(--amber);
-}
-/* On a phone two buttons have to fit side by side. */
-@media (max-width: 480px) {
-  .btn {
-    padding-inline: 18px;
-    font-size: 0.9rem;
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 17/20) {
+  :root {
+    --u: 1vw;
+    --ux: 1vw;
+    --e: 0px;
+    --s: 0px;
   }
 }
 
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.chip {
-  padding: 4px 11px;
-  border: 1px solid var(--black);
-  border-radius: 999px;
-  background: rgba(217, 164, 65, 0.25);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* Lists of what I did: a small pink diamond instead of a disc. */
-.bullets {
-  display: grid;
-  gap: 8px;
-}
-.bullets li {
-  position: relative;
-  padding-left: 22px;
-}
-.bullets li::before {
-  content: "";
-  position: absolute;
-  top: 0.6em;
-  left: 3px;
-  width: 7px;
-  height: 7px;
-  background: var(--pink);
-  transform: rotate(45deg);
-}
-/* Windows high contrast drops background colours, and the diamond is one. */
-@media (forced-colors: active) {
-  .bullets li::before {
-    forced-color-adjust: none;
-    background: CanvasText;
-  }
-}
-
-/* Round pattern patches that sit behind a section's corners. */
-.blob {
-  position: absolute;
-  z-index: 0;
-  aspect-ratio: 1;
-  border: 2.5px solid var(--black);
-  border-radius: 50%;
-  opacity: 0.28;
-  pointer-events: none;
-}
-.blob.cheetah {
-  background-image: var(--cheetah);
-  background-size: 46%;
-}
-.blob.zebra {
-  background-image: var(--zebra);
-  background-size: 52%;
-}
-
-/* A strip of cheetah print used as a horizontal rule. */
-.cheetah-rule {
-  height: 14px;
-  border-block: 2px solid var(--black);
-  background-image: var(--cheetah);
-  background-size: 80px;
-}
-
-.tape {
-  position: absolute;
-  z-index: 5;
-  width: 110px;
-  height: 30px;
-  border: 1px solid rgba(28, 21, 16, 0.3);
-  background: rgba(214, 51, 108, 0.75);
-  box-shadow: 0 2px 4px rgba(28, 21, 16, 0.15);
-}
-
-/* ==========================================================================
-   Motion
-   Things move once, on purpose. Nothing loops, and none of it runs for
-   people who have asked their system for less motion.
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

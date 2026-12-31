@@ -1,0 +1,287 @@
+/* Seven papers pinned to the back of the painting, and one thread through all of them. */
+.beyond {
+  --ground: #4a3c2c;
+  --track: #2b2119;
+}
+
+/* The painting lives in here, so only the papers fade. */
+.beyond [data-part="scroll"] {
+  opacity: 1;
+}
+
+/* In a narrow window the papers pass over it. In a wide one it moves with them, see below. */
+.beyond [data-part="picture"] {
+  position: fixed;
+}
+
+.papers {
+  --side: 22px;
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 26px;
+  padding: 88px var(--side) 34px;
+  overflow: clip;
+  font-size: 1rem;
+  line-height: 1.46;
+  color: var(--espresso);
+}
+
+.paper {
+  position: relative;
+  padding: 1.75em 1.35em 1.25em;
+  background: linear-gradient(172deg, #f3ebd8, #ede4cd 70%);
+  box-shadow: 0 1px 1px #0006, 0 0.5em 1.1em #0006;
+}
+
+.paper h2 {
+  margin-bottom: 0.32em;
+  font-size: 1.52em;
+  line-height: 1.1;
+}
+
+.paper .mine {
+  margin-top: 0.6em;
+  font-size: 0.94em;
+  font-weight: 500;
+  color: var(--fuchsia);
+}
+
+.title {
+  padding: 2em 1.5em 1.5em 4.5em;
+}
+
+.title h1 {
+  font-size: clamp(2.3rem, 11vw, 4rem);
+  overflow-wrap: break-word;
+}
+
+.title p {
+  max-width: 40ch;
+  margin-top: 0.75em;
+  font-size: 1.1em;
+}
+
+.skin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.8em;
+  overflow: hidden;
+}
+
+.skin .print {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.skin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset -7px 0 8px -4px #000a;
+}
+
+.thread {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+[data-settled] .thread {
+  opacity: 1;
+  transition: opacity 0.5s 0.45s;
+}
+
+.thread path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.shadow {
+  stroke: #1a110980;
+  stroke-width: 3.4;
+  translate: 2px 5px;
+}
+
+.cord {
+  stroke: var(--fuchsia);
+  stroke-width: 3.2;
+}
+
+.twist {
+  stroke: #e0689c;
+  stroke-width: 1.1;
+  stroke-dasharray: 3 5;
+}
+
+.beyond .wayOn {
+  grid-column: 1 / -1;
+  padding: 6px 0 0;
+}
+
+/* A little to the left, a little to the right: the thread runs down in the wider margin. */
+.paper:nth-of-type(odd) {
+  margin-left: 10px;
+}
+
+.paper:nth-of-type(even) {
+  margin-right: 10px;
+}
+
+.papers > .title {
+  margin-right: 10px;
+}
+
+@media (min-width: 640px) {
+  /* Two and two. */
+  .papers {
+    --side: clamp(36px, 7vw, 80px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 26px clamp(18px, 2.6vw, 30px);
+    padding: 100px var(--side) 40px;
+    font-size: 1.03rem;
+  }
+
+  .papers > .paper {
+    margin: 0;
+  }
+
+  .title {
+    grid-column: 1 / 11;
+  }
+
+  .title h1 {
+    font-size: clamp(3rem, 7.4vw, 5rem);
+  }
+
+  .papers > article:nth-of-type(odd) {
+    grid-column: 1 / 7;
+  }
+
+  .papers > article:nth-of-type(even) {
+    grid-column: 7 / 13;
+  }
+
+  .papers > :is(article:nth-of-type(2), article:nth-of-type(3), article:nth-of-type(6)) {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 1000px) and (aspect-ratio > 1/1) {
+  /* Two, three, two. Letters, gaps and margins follow the window, so all seven fit in one screen. */
+  .beyond [data-part="picture"] {
+    position: absolute;
+  }
+
+  .papers {
+    --side: clamp(60px, 7vw, 170px);
+    gap: clamp(12px, 2.4vh, 30px) clamp(16px, 2vw, 36px);
+    padding: clamp(78px, 13vh, 124px) var(--side) clamp(14px, 2.6vh, 48px);
+    font-size: clamp(0.9rem, min(max(1.09vw, 0.62rem + 0.45vw), 2.12vh), 1.5rem);
+  }
+
+  .title {
+    grid-column: 1 / 7;
+  }
+
+  .title h1 {
+    font-size: min(4.3vw, 8.8vh);
+  }
+
+  .papers > article:nth-of-type(1) {
+    grid-column: 8 / 13;
+  }
+
+  .papers > article:nth-of-type(2) {
+    grid-column: 1 / 5;
+  }
+
+  .papers > article:nth-of-type(3) {
+    grid-column: 5 / 9;
+  }
+
+  .papers > article:nth-of-type(4) {
+    grid-column: 9 / 13;
+  }
+
+  .papers > article:nth-of-type(5) {
+    grid-column: 2 / 7;
+  }
+
+  .papers > article:nth-of-type(6) {
+    grid-column: 7 / 12;
+  }
+
+  .papers > .title,
+  .papers > article:nth-of-type(n) {
+    margin: 0;
+  }
+
+  .papers > article:nth-of-type(1) {
+    margin-top: 1.55em;
+  }
+
+  .papers > article:nth-of-type(3) {
+    margin-top: 1.3em;
+  }
+
+  .papers > article:nth-of-type(4) {
+    margin-top: -0.6em;
+  }
+
+  .papers > article:nth-of-type(6) {
+    margin-top: 0.95em;
+  }
+
+  /* The thread is laced while you watch. */
+  [data-settled] .thread {
+    transition: none;
+  }
+
+  .thread :is(.shadow, .cord) {
+    stroke-dasharray: 1.002;
+    stroke-dashoffset: 1.002;
+  }
+
+  [data-settled] .thread :is(.shadow, .cord) {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.8s 0.4s cubic-bezier(0.4, 0, 0.3, 1);
+  }
+
+  .thread .twist {
+    opacity: 0;
+  }
+
+  [data-settled] .thread .twist {
+    opacity: 1;
+    transition: opacity 0.5s 2s;
+  }
+
+  .thread .pin {
+    opacity: 0;
+  }
+
+  [data-settled] .thread .pin {
+    opacity: 1;
+    transition: opacity 0.3s calc(0.35s + var(--d) * 0.09s);
+  }
+}
+
+@media (min-width: 1000px) and (aspect-ratio > 1/1) and (max-height: 799px) {
+  /* A smaller plan, so it stays clear of the first papers. */
+  .beyond [data-part="plan"] {
+    --p: 1.17px;
+  }
+}

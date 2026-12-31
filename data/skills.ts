@@ -1,9 +1,4 @@
-type SkillGroup = {
-  name: string;
-  items: string[];
-  /** A qualifier shown after the list, for things I know less well. */
-  note?: string;
-};
+export type SkillGroup = { name: string; items: string[] };
 
 export const skills: SkillGroup[] = [
   {
@@ -16,59 +11,56 @@ export const skills: SkillGroup[] = [
       "HTML",
       "CSS",
       "Tailwind CSS",
-      "Material-UI",
+      "Material UI",
+      "SolidJS",
+      "right-to-left layouts",
     ],
   },
   {
     name: "Backend",
     items: [
       "Node.js",
-      "Express.js",
       "NestJS",
+      "Express.js",
       "Python",
       "FastAPI",
       "REST APIs",
-      "Authentication",
+      "streaming (SSE)",
+      "authentication",
     ],
   },
   {
     name: "AI engineering",
     items: [
-      "LLM integrations",
       "AI agents",
-      "RAG",
+      "multi-agent workflows",
+      "LLM features",
+      "agent publishing",
+      "document search interfaces (RAG)",
       "MCP",
-      "Embeddings",
-      "Streaming",
-      "Vector databases",
-      "Agent publishing",
       "SDK development",
     ],
   },
   {
     name: "Data",
-    items: ["SQL", "MongoDB"],
-    note: "Familiar with PostgreSQL through TORUK's stack.",
+    items: ["SQL", "PostgreSQL", "TypeORM", "database migrations", "MongoDB"],
   },
   {
-    name: "State management",
-    items: ["React Query", "RTK Query"],
+    name: "State",
+    items: ["React Query", "RTK Query", "Redux Toolkit"],
   },
   {
-    name: "Engineering practices",
+    name: "Practice",
     items: [
       "SOLID",
       "OOP",
-      "Design patterns",
-      "Modular architecture",
-      "Debugging",
+      "design patterns",
+      "modular architecture",
+      "automated tests (Vitest, Jest)",
+      "release pipelines",
       "Git",
-      "Agile",
-      "Scrum",
+      "Agile and Scrum",
     ],
   },
-  {
-    name: "AI development tools",
-    items: ["Cursor", "Claude", "ChatGPT"],
-  },
+  { name: "AI tools", items: ["Claude", "Cursor", "ChatGPT"] },
 ];

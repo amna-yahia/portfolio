@@ -1,0 +1,115 @@
+.experience {
+  --ground: var(--ivory);
+  --track: var(--ivory);
+}
+
+.years {
+  min-height: 100%;
+  margin-left: 47vw;
+  padding: 128px clamp(20px, 6vw, 92px) 60px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.years h1 {
+  font-size: clamp(3rem, 6vw, 5.75rem);
+  margin-bottom: 34px;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  padding-bottom: 32px;
+}
+
+.stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  top: 40px;
+  bottom: -14px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7a6a3a, #4f4a1c);
+}
+
+.olive {
+  display: block;
+  width: 54px;
+  height: 66px;
+  margin: 0 0 0 5px;
+  rotate: 9deg;
+  filter: drop-shadow(0 3px 3px #0004);
+}
+
+.stop h2 {
+  font-size: clamp(1.625rem, 2.4vw, 2.2rem);
+}
+
+.stop .when {
+  margin: 0.25em 0 0.55em;
+  font-weight: 500;
+}
+
+.when span {
+  white-space: nowrap;
+}
+
+.stop li {
+  position: relative;
+  padding-left: 20px;
+  margin-top: 5px;
+}
+
+.stop li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 8px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fuchsia);
+}
+
+.stop p {
+  max-width: 58ch;
+}
+
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .years .wayOn {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 17/20) {
+  .years {
+    min-height: 0;
+    margin: 51vh 0 0;
+    padding: 22px 22px 12px;
+    background: var(--ivory);
+    box-shadow: 0 -30px 22px var(--ivory); /* the branch fades out behind it */
+  }
+
+  .stop {
+    grid-template-columns: 58px 1fr;
+  }
+
+  .olive {
+    width: 42px;
+    height: 52px;
+    margin-left: 2px;
+  }
+
+  .stop:not(:last-child)::before {
+    left: 22px;
+  }
+}
+
+@media (min-width: 600px) and (max-aspect-ratio: 17/20) {
+  .years {
+    padding: 22px 12vw 20px;
+  }
+}

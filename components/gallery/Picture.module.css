@@ -1,0 +1,162 @@
+/* Sizes are relative to the opening, so the wall and the room show the same picture. */
+.art,
+.print,
+.painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.art {
+  isolation: isolate;
+}
+
+.print,
+.painting {
+  object-fit: cover;
+}
+
+/* Wider than the opening, so it can zoom out until it fills the room. */
+.backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  height: 103%;
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  display: block;
+}
+
+.cover {
+  background: var(--fuchsia);
+}
+
+.cover b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12.6%;
+  text-align: center;
+  text-transform: uppercase;
+  font: 400 17.8cqw/0.8 var(--display);
+  letter-spacing: -0.005em;
+  color: var(--ivory);
+}
+
+/* The camera counts on the numbers of .cover .print and .sheet .print, see lib/stage/shot.ts. */
+.cover .print {
+  inset: auto auto 0 -4%;
+  object-fit: fill;
+  width: 119%;
+  height: auto;
+}
+
+.medal {
+  position: absolute;
+  inset: 10.5% 14%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #20180f;
+  box-shadow:
+    0 0 0 2.1cqw var(--gold),
+    0 0 0 3cqw #4c3312,
+    0 1.4cqw 3.4cqw 2cqw #000a;
+}
+
+.medal img {
+  position: absolute;
+  left: -50%;
+  top: -31.1%;
+  width: 197.4%;
+  height: 188.7%;
+  object-fit: cover;
+}
+
+.sheet {
+  background: var(--ivory);
+}
+
+.sheet .print {
+  inset: 4.5% auto auto 6.5%;
+  object-fit: fill;
+  width: 87%;
+  height: auto;
+}
+
+.sign {
+  background: radial-gradient(circle at 50% 44%, #c1125f, var(--fuchsia) 55%, #5e002b);
+}
+
+.sign b {
+  position: absolute;
+  left: 2.5%;
+  right: 0;
+  top: 50%;
+  translate: 0 -56%;
+  text-align: center;
+  font: 400 32cqw/1 var(--neon);
+  color: #ffe9f2;
+  text-shadow: 0 0 0.06em #fff, 0 0 0.22em #ff5fa2, 0 0 0.6em #ff2f86;
+  rotate: -7deg;
+}
+
+.sign b,
+.cover b {
+  transition: opacity 0.45s;
+}
+
+[data-inside] :is(.sign b, .cover b) {
+  opacity: 0;
+}
+
+[data-returning] :is(.sign b, .cover b) {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+
+/* Bare canvas on its stretcher, until the painting is here. */
+.canvas {
+  background:
+    linear-gradient(#cfc3a8 0 24.8%, #0000 24.8% 75.6%, #cfc3a8 75.6%),
+    linear-gradient(90deg, #cfc3a8 0 19.1%, #857b6e 19.1% 81.3%, #cfc3a8 81.3%);
+}
+
+.painting {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.painting[data-here] {
+  opacity: 1;
+}
+
+/* It's large and comes from far, so everything else goes first. */
+:root:not([data-lights="rising"], [data-lights="on"]) [data-stage="wall"] .painting {
+  display: none;
+}
+
+@media (scripting: none) {
+  :root:not([data-lights]) [data-stage="wall"] .painting,
+  .painting {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Nothing zooms, so the print fills the room as it is. */
+  [data-inside]:not([data-placed]) .backdrop {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .backdrop {
+    width: 103%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}

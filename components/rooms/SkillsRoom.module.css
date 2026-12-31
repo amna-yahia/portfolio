@@ -1,0 +1,152 @@
+.skills {
+  --ground: #1b1714;
+  --track: #1b1714;
+}
+
+.bands {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 104px 0 44px;
+  margin-right: 35vw;
+}
+
+.skills .title {
+  position: relative;
+  width: max-content;
+  padding: 0.3vw 9vw 0.9vw clamp(20px, 5vw, 76px);
+  color: var(--ivory);
+}
+
+.skills .title svg {
+  position: absolute;
+  color: #1b1714;
+  left: 0;
+  top: -50vh;
+  width: 108%;
+  height: calc(100% + 50vh + 12px);
+  overflow: visible;
+}
+
+.skills .title .short {
+  display: none;
+  top: -9px;
+  width: 100%;
+  height: calc(100% + 24px);
+}
+
+.skills h1 {
+  position: relative;
+  font-size: clamp(3rem, 6.6vw, 6.5rem);
+}
+
+.band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: 26px;
+  align-items: baseline;
+  padding: 15px 8vw 17px clamp(20px, 5vw, 76px);
+  color: var(--ivory);
+}
+
+.band > * {
+  position: relative;
+}
+
+.band svg {
+  position: absolute;
+  color: #1b1714;
+  left: 0;
+  top: -8px;
+  width: calc(100% + 5vw);
+  height: calc(100% + 16px);
+  overflow: visible;
+}
+
+.band h2 {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+}
+
+.band p {
+  font-size: 1.09rem;
+  line-height: 1.45;
+}
+
+.light {
+  color: var(--espresso);
+}
+
+.light svg {
+  color: var(--ivory);
+}
+
+/* Without JavaScript nobody draws the stripes, so they are straight. */
+@media (scripting: none) {
+  .skills .title {
+    background: #1b1714;
+  }
+
+  .light {
+    background: var(--ivory);
+  }
+}
+
+/* Stripes come in from the side. */
+.skills .bands [data-rise] {
+  translate: -40px 0;
+}
+
+.skills[data-settled] .bands [data-rise] {
+  translate: 0 0;
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  /* Room for the way back beside the words. */
+  .skills .title,
+  .band,
+  .skills .wayOn {
+    padding-left: max(5vw, calc(var(--corner) + 60px));
+  }
+}
+
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .bands {
+    margin-right: 5vw;
+    padding: 34vh 0 20px;
+  }
+
+  .skills .title {
+    padding-right: 22vw;
+  }
+
+  .skills .title .long {
+    display: none;
+  }
+
+  .skills .title .short {
+    display: block;
+  }
+
+  .band {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding-right: 12vw;
+  }
+
+  .band svg {
+    width: 102%;
+  }
+}
+
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .bands {
+    padding-top: 40vh;
+    margin-right: 12vw;
+  }
+
+  .band {
+    grid-template-columns: 11em 1fr;
+  }
+}

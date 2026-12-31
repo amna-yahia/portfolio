@@ -1,24 +1,54 @@
-.page {
+.wall {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 48px var(--gutter);
+  gap: 14px;
+  height: 100%;
+  overflow: auto;
+  padding: 24px;
+  background:
+    radial-gradient(60vmin 60vmin at 50% 34%, #fff1c480, transparent 76%),
+    url("/art/plaster.webp") 0 0 / 860px var(--olive);
+  background-blend-mode: soft-light;
+  color: var(--ivory);
   text-align: center;
 }
 
-.title {
-  margin-top: 8px;
-  font-family: var(--display);
-  font-size: clamp(1.9rem, 5vw, 3rem);
-  font-weight: 600;
-  line-height: 1.15;
+.wall h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
 }
 
-.body {
-  max-width: 30em;
-  margin-block: 14px 30px;
-  color: var(--soft);
+.wall a {
+  margin-top: 10px;
+  padding: 0.5em 1.7em 0.6em;
+  border-radius: 2px;
+  background: var(--plate);
+  box-shadow: var(--plate-edge);
+  color: var(--espresso);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.frame {
+  position: relative;
+  width: min(30vmin, 260px);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 14px 18px #0009);
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+}
+
+.frame p {
+  position: absolute;
+  inset: 17% 22%;
+  display: grid;
+  place-items: center;
+  z-index: -1;
+  background: var(--fuchsia);
+  color: #ffe9f2;
+  font: 400 min(9vmin, 78px)/1 var(--neon);
 }

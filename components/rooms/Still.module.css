@@ -1,0 +1,45 @@
+/* The room decides on a --size. Every picture gets that area, whatever its shape. */
+.still {
+  --rail: calc(var(--size) * 0.036 + 1.5px);
+  position: relative;
+  width: calc(var(--size) * var(--stretch));
+  aspect-ratio: var(--shape);
+  background: var(--ground);
+  /* Four mitred sides, lit from the upper left like everything in the pictures. */
+  border: var(--rail) solid;
+  border-color: #dcb87a #a87b3d #8f6630 #c79c5b;
+  box-shadow:
+    0 0 0 1px #17120d,
+    0 calc(var(--size) * 0.02 + 2px) calc(var(--size) * 0.05 + 4px) #0009;
+}
+
+/* The inner edge of the frame, and a dark line that keeps it off the picture. */
+.still::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border: 1.5px solid;
+  border-color: #8f6630 #dcb87a #ecd3a0 #a87b3d;
+  box-shadow: inset 0 0 0 1.5px #17120d;
+}
+
+.cut,
+.still > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cut {
+  overflow: hidden;
+  mask: var(--mask) 0 0 / 100% 100% no-repeat;
+}
+
+.print {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  height: auto;
+}

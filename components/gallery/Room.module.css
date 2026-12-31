@@ -1,0 +1,458 @@
+.room {
+  /* How far the way back and the plan stay from the sides. */
+  --corner: clamp(16px, 2.6vw, 36px);
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: var(--ground, var(--espresso));
+}
+
+.room[data-open] {
+  display: block;
+}
+
+.tag,
+.plan a > span {
+  border-radius: 2px;
+  background: var(--plate);
+  box-shadow: var(--plate-edge);
+  color: var(--espresso);
+  white-space: nowrap;
+}
+
+.picture {
+  position: absolute;
+  left: var(--picture-x, 50%);
+  top: var(--picture-y, 50%);
+  container-type: size;
+  width: var(--picture-width, 100%);
+  height: var(--picture-height, 100%);
+  margin: calc(var(--picture-height, 100vh) / -2) 0 0 calc(var(--picture-width, 100vw) / -2);
+}
+
+.sharp {
+  position: absolute;
+  pointer-events: none;
+}
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--track, transparent);
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+
+[data-settled] .scroll {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+/* Words that come in softly, one after the other. See rise(). */
+.room [data-rise] {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.2s, translate 0.2s;
+}
+
+.room[data-settled] [data-rise] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.7s calc(0.12s + var(--d, 0) * 0.09s) ease-out,
+    translate 0.9s calc(0.12s + var(--d, 0) * 0.09s) var(--slow);
+}
+
+.bar {
+  position: absolute;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(14px, 2.2vw, 28px) var(--corner);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.room[data-settled] .bar {
+  opacity: 1;
+  transition: opacity 0.6s 0.15s, translate 0.4s var(--slow);
+}
+
+.back {
+  position: relative;
+  display: block;
+  color: var(--ivory);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: translate 0.45s var(--slow), scale 0.45s var(--slow);
+}
+
+.back::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+/* A miniature of the frame you came through. Behind it is the olive of the gallery wall. */
+.mini {
+  position: relative;
+  display: block;
+  width: var(--mw);
+  height: var(--mh);
+  filter: drop-shadow(0 1px 1px #000b) drop-shadow(0 4px 6px #0009);
+  transform-origin: 50% 0;
+  transition: rotate 0.45s var(--slow), scale 0.45s var(--slow);
+}
+
+.mini .print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini i {
+  position: absolute;
+  inset: var(--ot) var(--or) var(--ob) var(--ol);
+  background: radial-gradient(circle at 50% 35%, #858c1d, var(--olive) 70%);
+  box-shadow: inset 0 2px 4px #0009;
+  border-radius: var(--round, 1px);
+}
+
+.mini svg {
+  position: absolute;
+  z-index: 2;
+  left: calc((var(--ol) + 100% - var(--or)) / 2);
+  top: calc((var(--ot) + 100% - var(--ob)) / 2);
+  translate: -50% -50%;
+  width: 19px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px #000a);
+  transition: translate 0.35s var(--slow);
+}
+
+.mini[data-bare] .print {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px #c89d5c;
+}
+
+.mini[data-bare] i {
+  z-index: 1;
+  box-shadow: 0 0 0 1.5px #c89d5c, inset 0 2px 4px #0009;
+}
+
+.tag {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  translate: -8px -50%;
+  padding: 0.22em 1.5em 0.3em;
+  font: 500 1rem/1.35 var(--text);
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, translate 0.35s var(--slow);
+}
+
+@media (hover: hover) {
+  .back:hover .mini {
+    rotate: -4deg;
+    scale: 1.1;
+  }
+
+  .back:hover svg {
+    translate: calc(-50% - 2.5px) -50%;
+  }
+
+  .back:hover .tag {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+}
+
+.back:focus-visible .tag {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* A label stays when the pointer moves onto it, also across the gap before it. */
+.back:is(:hover, :focus-visible) .tag {
+  pointer-events: auto;
+}
+
+.tag::before,
+.plan a > span::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -12px;
+}
+
+.plan a > span::before {
+  inset: -10px 0 100%;
+}
+
+@media (min-width: 1280px) and (aspect-ratio > 1/1) {
+  /* Once you read, it waits in the margin. */
+  [data-scrolled] .back:not(:hover, :focus-visible) {
+    translate: calc(12px - var(--corner)) -10px;
+    scale: 0.9;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) and (aspect-ratio > 1/1) {
+  /* No margin to wait in. */
+  [data-down] .bar:not(:focus-within) {
+    translate: 0 -120%;
+  }
+}
+
+.back:focus-visible,
+.plan a:focus-visible,
+.wayOn a:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 7px var(--espresso);
+}
+
+@media (max-width: 639px) {
+  .scroll {
+    scroll-padding-top: 80px; /* what has the focus stays clear of the bar */
+  }
+
+  .bar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--olive);
+    box-shadow: 0 2px 0 #dcb87a, 0 3px 0 #4c3312, 0 8px 16px #0007;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  [data-scrolled] .bar::before {
+    opacity: 1;
+  }
+
+  .bar {
+    transition: opacity 0.3s, padding 0.25s;
+  }
+
+  .room[data-settled] .bar {
+    transition: opacity 0.6s 0.15s, translate 0.4s var(--slow), padding 0.25s;
+  }
+
+  [data-scrolled] .bar {
+    padding-block: 7px 9px;
+  }
+
+  [data-scrolled] .back .tag {
+    opacity: 1;
+    translate: 4px -50%;
+  }
+}
+
+.plan {
+  /* One wall unit, on the plan. */
+  --p: 1.56px;
+  position: relative;
+  width: calc(107.7 * var(--p));
+  height: calc(59 * var(--p));
+  background: var(--olive);
+  box-shadow: 0 0 0 2px #dcb87a, 0 0 0 3px #4c3312, 0 4px 12px #0008;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+[data-scrolled] .plan:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.plan a {
+  position: absolute;
+  left: calc((var(--cx) - var(--w) / 2) * var(--p) + 6px);
+  top: calc(var(--y) * var(--p) - 2px);
+  width: calc(var(--w) * var(--p));
+  aspect-ratio: var(--ratio);
+  background: var(--ivory);
+  opacity: 0.8;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.plan a[data-oval] {
+  border-radius: 50%;
+}
+
+/* Room to hit. The three small frames are on top, and reach out to their free side. */
+.plan a::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.plan li:is(:nth-child(2), :nth-child(5), :nth-child(6)) a {
+  z-index: 1;
+}
+
+.plan li:nth-child(2) a::before {
+  left: -9px;
+}
+
+.plan li:nth-child(5) a::before {
+  inset-inline: -7px -3px;
+}
+
+.plan li:nth-child(6) a::before {
+  inset-inline: 0 -12px;
+}
+
+.plan a:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+.plan a[aria-current] {
+  opacity: 1;
+  background: var(--fuchsia);
+  box-shadow: 0 0 0 1.5px var(--ivory);
+}
+
+.plan a > span {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  display: none;
+  margin-top: 8px;
+  padding: 0.2em 1.5em 0.28em;
+  font: 500 0.94rem/1.35 var(--text);
+  letter-spacing: 0.02em;
+  z-index: 3;
+}
+
+.plan a:is(:hover, :focus-visible) > span {
+  display: block;
+}
+
+.wayOn {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 28px;
+  padding: 18px clamp(20px, 5vw, 76px) 30px;
+  font-weight: 500;
+}
+
+.wayOn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.wayOn a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* With a position of their own, or a painting would lie on top of them. */
+.plates {
+  position: relative;
+}
+
+.plates a {
+  padding: 0 1.7em;
+  border-radius: 2px;
+  background: var(--plate);
+  box-shadow: var(--plate-edge);
+  color: var(--espresso);
+  text-decoration-color: transparent;
+  white-space: nowrap;
+}
+
+.plates a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+@media (aspect-ratio > 1/1) and (max-height: 559px) {
+  .plan {
+    display: none;
+  }
+
+  .wayOn {
+    display: flex;
+  }
+}
+
+@media (pointer: coarse) {
+  /* The little plan is too fine for a finger. */
+  .plan {
+    display: none;
+  }
+
+  .wayOn {
+    display: flex;
+  }
+}
+
+@media (max-width: 1099px) {
+  .plan {
+    --p: 1.17px;
+  }
+}
+
+@media (forced-colors: active) {
+  .plan {
+    border: 1px solid CanvasText;
+  }
+
+  .plan a {
+    border: 2px solid LinkText;
+    opacity: 1;
+  }
+
+  .plan a[aria-current] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: CanvasText;
+  }
+}
+
+@media (max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 1/1) {
+  .plan {
+    display: none;
+  }
+
+  .plates {
+    gap: 12px;
+    font-size: 1rem;
+  }
+
+  .plates a {
+    padding-inline: 1.5em;
+  }
+
+  [data-down] .bar:not(:focus-within) {
+    translate: 0 -120%;
+  }
+
+  .wayOn {
+    display: flex;
+  }
+}
