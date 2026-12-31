@@ -1,0 +1,179 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(40px, 6vw, 72px);
+  align-items: center;
+}
+
+/* ---------- words ---------- */
+
+.lead {
+  max-width: 24em;
+  margin-top: 24px;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* What I'm working on at the moment, set apart like a margin note. */
+.now {
+  max-width: var(--measure);
+  margin-top: 24px;
+  padding-left: 20px;
+  border-left: 2.5px dashed var(--black);
+}
+
+.paragraph {
+  max-width: var(--measure);
+  margin-top: 16px;
+}
+
+.now + .paragraph {
+  margin-top: 24px;
+}
+
+.nowLabel {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ---------- portrait ---------- */
+
+.visual {
+  position: relative;
+  justify-self: center;
+  /* Room for the caption that hangs below the frame. */
+  padding-bottom: 60px;
+}
+
+.patch {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  z-index: 0;
+  width: min(400px, 92vw);
+  aspect-ratio: 1;
+  border: 2px solid var(--black);
+  border-radius: 38% 62% 55% 45% / 55% 40% 60% 45%;
+  background-image: var(--cheetah);
+  background-size: 110px;
+  opacity: 0.55;
+  transform: translate(-50%, -50%) rotate(8deg);
+}
+
+.arch {
+  position: relative;
+  z-index: 1;
+  width: min(280px, 64vw);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  border-radius: 999px 999px 18px 18px;
+  background: var(--amber);
+  /* A second outline, offset: a cream gap, then ink. */
+  box-shadow: 14px 14px 0 -2px var(--cream), 14px 14px 0 0 var(--black);
+  transform: rotate(-1.5deg);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 30%;
+  /* Crops in past the wall and bench so the frame is about the person. */
+  transform: scale(1.45);
+  transform-origin: 46% 34%;
+}
+
+.tapeLeft {
+  top: -12px;
+  left: -34px;
+  transform: rotate(-38deg);
+}
+
+.tapeRight {
+  top: 34px;
+  right: -44px;
+  background: rgba(217, 164, 65, 0.8);
+  transform: rotate(42deg);
+}
+
+.caption {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  z-index: 2;
+  color: var(--black);
+  font-size: 1.5rem;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* The handwriting font has no Arabic letters, so the nickname names its own
+   fonts instead of taking whatever the system falls back to. */
+.arabic {
+  font-family: "Segoe UI", "Geeza Pro", "Noto Naskh Arabic", Tahoma, sans-serif;
+  font-size: 0.82em;
+}
+
+/* ---------- how I work ---------- */
+
+.approach {
+  margin-top: clamp(56px, 8vw, 96px);
+}
+
+.approachTitle {
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 28px;
+  margin-top: 24px;
+}
+
+.principle {
+  padding-top: 16px;
+  border-top: 2px solid var(--black);
+}
+
+.principleTitle {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.principleBody {
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 980px) {
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .caption {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

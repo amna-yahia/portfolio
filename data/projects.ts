@@ -1,76 +1,111 @@
 export type Project = {
-  num: string;
-  role: string;
+  /** Used as the anchor id on the page. */
+  id: string;
   name: string;
-  blurb: string;
-  chips: { label: string; hot?: boolean }[];
-  variant?: "feat" | "tease";
+  /** Work done in a job, or work done at university. */
+  kind: "professional" | "academic";
+  /** Where it was built and when, shown above the name. One entry per part:
+   *  the label wraps between parts, never inside one. */
+  context: string[];
+  /** What the product does. */
+  summary: string;
+  /** What I did on it. */
+  work: string[];
+  stack: string[];
+};
+
+export type CaseStudy = Project & {
+  tagline: string;
+  /** What someone using the product does with it, in order. */
+  steps: string[];
+  problem: string;
+  /** The parts of the work that are worth a few more words. */
+  challenges: { title: string; body: string }[];
+};
+
+export const featured: CaseStudy = {
+  id: "toruk",
+  name: "TORUK",
+  tagline: "AI agent platform",
+  kind: "professional",
+  context: ["YOUXEL Technology", "2026 – Present"],
+  steps: ["Build", "Configure", "Publish", "Integrate"],
+  summary:
+    "Users build and configure an AI agent, publish it through supported channels, and integrate it into an existing application with a simple code snippet.",
+  problem:
+    "A finished agent still has to reach the application where people will use it.",
+  work: [
+    "AI Functions and Squads",
+    "Agent publishing and deployment workflows",
+    "SDK development and snippet-based integrations",
+    "Dynamic configuration workflows",
+    "LLM provider integrations",
+    "Vector database functionality",
+    "Frontend architecture across TORUK Core, Connect, and the SDK",
+    "AI-driven user experience design",
+  ],
+  challenges: [
+    {
+      title: "A snippet in someone else's application",
+      body: "The integration snippet runs inside applications I don't control. Code like that can assume very little about the page around it. I contributed to the SDK's embed system and script-based integration, and to preparing it for npm publishing.",
+    },
+    {
+      title: "Refactoring two complex modules",
+      body: "I refactored the Document Store and the Vector Store into modular, maintainable components, following SOLID principles and separation of concerns.",
+    },
+  ],
+  stack: ["React"],
 };
 
 export const projects: Project[] = [
   {
-    num: "01",
-    role: "Featured · Youxel",
-    name: "TORUK — AI Platform",
-    blurb:
-      "Frontend architecture for TORUK Core, Connect & SDK — Document Store and Vector Store refactors, dynamic AI-provider flows, embeddable SDK toward npm.",
-    chips: [{ label: "AI / LLMs", hot: true }, { label: "React" }, { label: "SDK" }],
-    variant: "feat",
+    id: "techtrax",
+    name: "TechTrax",
+    kind: "professional",
+    context: ["Professional work", "2025"],
+    summary: "A doctor management system with dashboards and scheduling.",
+    work: [
+      "Built an interactive dashboard with search, filtering, and server-side pagination.",
+      "Built the scheduling system: availability logic, CRUD operations, and state kept in sync with React Query.",
+    ],
+    stack: ["React", "TypeScript", "Material-UI", "React Query"],
   },
   {
-    num: "02",
-    role: "Cultiv Bureau · EN / AR",
+    id: "rwafi",
     name: "Rwafi",
-    blurb:
-      "Bilingual business-operations platform for the Saudi market — multi-role access control, RTK Query at scale.",
-    chips: [{ label: "i18n / RTL" }, { label: "RTK Query" }],
+    kind: "professional",
+    context: ["Cultiv Bureau", "2025"],
+    summary:
+      "A business operations management system for the Saudi Arabian market, in English and Arabic.",
+    work: [
+      "Built the responsive frontend in both languages, including right-to-left layouts.",
+      "Implemented role-based access control in the frontend, with API handling through RTK Query.",
+    ],
+    stack: ["React", "Tailwind CSS", "RTK Query"],
   },
   {
-    num: "03",
-    role: "Cultiv Bureau",
+    id: "workhole",
     name: "WorkHole",
-    blurb:
-      "Workforce management — attendance, leaves and analytics with real-time dashboards on a modular architecture.",
-    chips: [{ label: "React" }, { label: "Dashboards" }],
+    kind: "professional",
+    context: ["Cultiv Bureau", "2025"],
+    summary:
+      "A workforce management system covering attendance, leave management, and analytics.",
+    work: [
+      "Developed these modules and their dashboards, with a responsive UI.",
+      "Applied a modular, component-based architecture.",
+    ],
+    stack: ["React"],
   },
   {
-    num: "04",
-    role: "Cultiv Bureau",
-    name: "TrueChat",
-    blurb:
-      "Real-time chat experience — messaging UI, live state sync, and a component system built to stay fast.",
-    chips: [{ label: "React" }, { label: "Realtime" }],
-  },
-  {
-    num: "05",
-    role: "Cultiv Bureau",
-    name: "RECLIX",
-    blurb:
-      "Client web platform built end-to-end on the frontend — from design handoff to production-ready UI.",
-    chips: [{ label: "React" }, { label: "UI Systems" }],
-  },
-  {
-    num: "06",
-    role: "Graduation project · Cairo University",
+    id: "sitecraft",
     name: "SiteCraft",
-    blurb:
-      "Low-code e-commerce platform for SMEs — a customizable template system built with Next.js and Tailwind.",
-    chips: [{ label: "Next.js" }, { label: "Low-code" }],
-  },
-  {
-    num: "07",
-    role: "Landing page",
-    name: "RAG Landing Page",
-    blurb:
-      "Marketing site for a retrieval-augmented-generation product — pixel-perfect, responsive, and fast where it counts.",
-    chips: [{ label: "Next.js" }, { label: "Tailwind" }, { label: "AI" }],
-  },
-  {
-    num: "",
-    role: "",
-    name: "your project next?",
-    blurb: "this card is reserved ✦",
-    chips: [],
-    variant: "tease",
+    kind: "academic",
+    context: ["Graduation project", "Cairo University", "2024 – 2025"],
+    summary: "A low-code e-commerce platform for small and medium businesses.",
+    work: [
+      "Built customizable, responsive store templates.",
+      "Implemented the dynamic configuration system.",
+    ],
+    stack: ["Next.js", "Tailwind CSS"],
   },
 ];

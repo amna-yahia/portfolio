@@ -2,11 +2,12 @@
   "name": "amna-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Amna Yahia — frontend engineer. Maximalist portfolio: cheetah print, hot pink, zero templates.",
+  "description": "Personal portfolio of Amna Yahia, software engineer.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "^15.1.6",
