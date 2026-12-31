@@ -1,36 +1,65 @@
 # Amna Yahia's portfolio
 
-My personal site. I'm a software engineer in Cairo, and I work on AI-powered products across the stack.
+![An olive wall with six framed pictures. The largest is a leopard in a gold frame.](app/opengraph-image.jpg)
+
+My personal site, built as a gallery: one olive wall with six frames. You step into a frame to read that part, and step back out to the wall.
 
 ## Stack
 
 - Next.js 15 (App Router), React 19, TypeScript in strict mode
-- Hand-written CSS: one global stylesheet for tokens and shared pieces, plus a CSS Module next to each component
-- Fonts through `next/font`: Shrikhand, Fraunces, Karla, Caveat
+- A CSS Module next to each component, plus one small global stylesheet for colors and shared values
+- Fonts through `next/font`: Gloock, Jost, Tilt Neon and Aref Ruqaa
 
-There is no UI library and no animation library. The section nav and the copy button are the only client components. Everything else renders on the server.
+There is no UI library and no animation library. The camera uses the browser's own Web Animations API.
+
+## How it works
+
+- Every room is a page with its own address, like `/projects`. The wall and the rooms are rendered on the server, so you can read every room without JavaScript. Only two of the three stories in About me need it.
+- When you pick a frame, the camera moves into it while the address changes. Escape, back and forward turn it around, even halfway.
+- The frames and prints are SVG files with thousands of shapes. Each one is painted onto a canvas once, and after that it only moves.
+- If your system asks for less motion, rooms fade in and nothing flies.
 
 ## Where things live
 
 | Path | What's in it |
 | --- | --- |
-| `app/` | Layout, metadata, the page, the 404 page, the favicon, global styles |
-| `components/sections/` | One component per section: Hero, About, Experience, Projects, Skills, Contact |
-| `components/` | Header, footer, section nav, copy button, icons |
-| `data/` | The content: profile, about, experience, projects, skills |
-| `lib/resume.ts` | Finds the resume PDFs when the page is built |
-| `public/` | The portrait. The resume PDFs go in `public/resume/` (see below) |
+| `app/` | Layout, metadata, the rooms' pages, the 404 page, sitemap, icon, global styles |
+| `components/gallery/` | The wall, the frames, and what every room shares |
+| `components/rooms/` | One component per room, and the parts only that room needs |
+| `data/` | The content: rooms, profile, about, experience, projects, beyond frontend, skills |
+| `lib/stage/` | The camera: where it goes, how it moves, and when things are painted |
+| `lib/lights.ts` | The opening, the first time you visit |
+| `lib/lacing.ts` | How one thread runs through all the papers in Beyond frontend |
+| `lib/stripes.ts`, `lib/swatch.ts` | The zebra stripes in Skills and the cloth in About me, drawn in the browser |
+| `lib/resume.ts` | Finds the resume when the pages are built |
+| `public/art/` | Frames, prints and shadows. `fine/` has more detailed versions for up close |
+| `public/resume/` | The resume |
 
-To change what a section says, edit the files in `data/`. Short interface text is written where it is used: section subheadings, button labels, and the "Open to roles" status are in the components, the page description and structured data are in `app/layout.tsx`, and the resume labels are in `lib/resume.ts`.
+To change what a room says, edit its file in `data/`.
+
+## Art
+
+The frames and prints are redrawn as vectors and recolored to fit the wall. The portrait and the painting are not.
+
+| Where | Frame | Picture |
+| --- | --- | --- |
+| About me | Carved oak oval, about 1690. Rijksmuseum, BK-NM-9189 | My portrait. The leopard behind it is drawn from a photo by Erik Mclean |
+| Experience | Gilded limewood, about 1660. Rijksmuseum, SK-L-7057 | *Olea europæa*, after Pierre-Joseph Redouté, early 1800s. New York Public Library |
+| Projects | Gilded frame with a shell crest, about 1750. Rijksmuseum, BK-16077-A | Leopard, drawn from a photo by Evija Martina |
+| Beyond frontend | None. The python strap is drawn from a photo by David Clode | Cornelius Gijsbrechts, *The Reverse of a Framed Painting*, 1668 to 1672. SMK, Copenhagen |
+| Skills | Carved and gilded limewood, about 1655. Rijksmuseum, SK-L-4009 | Zebra, drawn from a photo by Timothy Abraham |
+| Contact | Drawn for this site | Lettering and velvet, drawn for this site |
+| The bench | | Cowhide, drawn from a photo by Wolfgang Hasselmann |
+
+The museum pieces are in the public domain, the photos are under the Unsplash license.
+
+The painting in Beyond frontend is not in this repo. It's loaded from Wikimedia Commons, and if it doesn't arrive, you see bare canvas instead.
 
 ## Resume
 
-Put the PDFs in `public/resume/` with these names:
+The download in Contact is `public/resume/Amna-Yahia-Software-Engineer.pdf`. To update it, replace that file. If it isn't there, the link isn't either.
 
-- `Amna-Yahia-Software-Engineer.pdf` is the main download
-- `Amna-Yahia-AI-Product-Engineer.pdf` is optional
-
-A download link shows up only for a file that exists, so the site never links to a missing PDF. This repository is public, so leave the phone number and home address out of these PDFs.
+This repository is public, so the PDF has no phone number and no home address.
 
 ## Run it
 
@@ -41,7 +70,7 @@ pnpm dev
 
 Then open http://localhost:3000.
 
-`pnpm build` makes the production build, and `pnpm typecheck` runs the type check on its own.
+`pnpm build` makes the production build, `pnpm typecheck` runs the type check on its own, and `pnpm test` checks the sums behind the camera and the thread.
 
 ## Deploy
 
