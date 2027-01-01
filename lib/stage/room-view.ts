@@ -4,7 +4,7 @@ import { type Elements, partOf, requirePart } from "./elements";
 import { fetchFor, paint, paintVisiblePart, wipe } from "./paint";
 import { savesData } from "./prints";
 import { backdropAt, pictureAt, roomInFrame, type Shot } from "./shot";
-import type { WindowShape } from "./window-shape";
+import { holdsOneRoom, type WindowShape } from "./window-shape";
 
 /** One room as the stage sees it: where it is, what is painted, and whether it is open. */
 export class RoomView {
@@ -33,7 +33,11 @@ export class RoomView {
 
   open(): void {
     for (const room of this.elements.rooms) {
-      room.toggleAttribute("data-open", room === this.element);
+      const isThis = room === this.element;
+      room.toggleAttribute("data-open", isThis);
+      if (!isThis && holdsOneRoom(this.shape)) {
+        room.querySelectorAll("canvas").forEach(wipe);
+      }
     }
     this.element.removeAttribute("data-scrolled");
     this.element.removeAttribute("data-down");
@@ -51,9 +55,6 @@ export class RoomView {
     this.element.removeAttribute("data-open");
     this.element.removeAttribute("data-settled");
     this.soften();
-    if (this.shape.small.matches) {
-      this.element.querySelectorAll("canvas").forEach(wipe);
-    }
   }
 
   /**
@@ -181,7 +182,9 @@ export class RoomView {
   /** Puts the sharp copy away. It only fits while nothing moves. */
   soften(): void {
     const sharp = partOf(this.element, "sharp");
-    if (sharp) sharp.hidden = true;
+    if (!(sharp instanceof HTMLCanvasElement)) return;
+    sharp.hidden = true;
+    wipe(sharp);
   }
 
   private get prints(): HTMLCanvasElement[] {

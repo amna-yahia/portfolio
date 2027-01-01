@@ -7,7 +7,7 @@ import { enlargePhotos } from "./photos";
 import { savesData } from "./prints";
 import type { Stage } from "./stage";
 import { idle, wait } from "./time";
-import type { WindowShape } from "./window-shape";
+import { holdsOneRoom, type WindowShape } from "./window-shape";
 
 /** On the way into a frame everything on the wall gets larger, so it needs dots to spare. */
 function densityOf({ dataset }: HTMLCanvasElement, shape: WindowShape): number {
@@ -127,8 +127,8 @@ export async function prepareQuietly(
   if (savesData()) return;
   await stage.atRest();
   void enlargePhotos(elements.wall);
-  // A phone has no pointer, and less memory. It paints a room on the way in.
-  if (!shape.small.matches) paintOnApproach(elements, stage, signal);
+  // The others paint a room on the way in.
+  if (!holdsOneRoom(shape)) paintOnApproach(elements, stage, signal);
 
   // The largest prints come first.
   const rooms: RoomId[] = [

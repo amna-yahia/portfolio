@@ -10,8 +10,8 @@ import type { WindowShape } from "./window-shape";
 
 type Flight = { room: RoomView; film: Animation[]; forwards: boolean };
 
-/** The words leave a room before the camera does. */
-const WORDS_LEAVE = 240;
+/** The words leave a room before the camera does. They fade just as long, see .scroll. */
+const WORDS_LEAVE = 150;
 /** And they need a moment to come in. */
 const WORDS_ARRIVE = 1100;
 
@@ -410,7 +410,10 @@ export class Stage {
     return getComputedStyle(this.elements.wall).overflowY === "auto";
   }
 
-  /** Behind the room, the wall scrolls until all of the frame you will come out of is in the window. */
+  /**
+   * Behind the room, the wall scrolls until the window shows all of the frame
+   * you will come out of.
+   */
   private bringIntoView(room: RoomView): void {
     if (!this.wallScrolls) return;
     const { wall, view } = this.elements;

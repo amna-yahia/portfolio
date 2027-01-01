@@ -10,7 +10,7 @@ const SMALL =
  */
 export function watchWindow() {
   return {
-    /** There is less memory, and Experience puts its branch above the words. */
+    /** Prints can be smaller, and Experience puts its branch above the words. */
     small: matchMedia(SMALL),
     /** Rooms put the picture above the words. */
     upright: matchMedia(
@@ -30,3 +30,8 @@ export function watchWindow() {
 }
 
 export type WindowShape = ReturnType<typeof watchWindow>;
+
+/** Phones and tablets have less memory, so they only hold the pictures of the last room. */
+export function holdsOneRoom({ small, hover }: WindowShape): boolean {
+  return small.matches || !hover.matches;
+}

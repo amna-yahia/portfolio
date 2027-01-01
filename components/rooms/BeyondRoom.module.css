@@ -96,7 +96,7 @@
   overflow: visible;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.15s;
 }
 
 [data-settled] .thread {

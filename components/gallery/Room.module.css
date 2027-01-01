@@ -49,7 +49,7 @@
   scrollbar-width: thin;
   scrollbar-color: var(--gold) var(--track, transparent);
   opacity: 0;
-  transition: opacity 0.22s;
+  transition: opacity 0.15s; /* gone when the camera leaves, see WORDS_LEAVE */
 }
 
 [data-settled] .scroll {
@@ -61,7 +61,7 @@
 .room [data-rise] {
   opacity: 0;
   translate: 0 18px;
-  transition: opacity 0.2s, translate 0.2s;
+  transition: opacity 0.15s, translate 0.15s;
 }
 
 .room[data-settled] [data-rise] {
@@ -84,7 +84,7 @@
   padding: clamp(14px, 2.2vw, 28px) var(--corner);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
 }
 
 .room[data-settled] .bar > * {
@@ -258,7 +258,7 @@
   }
 
   .bar {
-    transition: opacity 0.3s, padding 0.25s;
+    transition: opacity 0.2s, padding 0.25s;
   }
 
   .room[data-settled] .bar {

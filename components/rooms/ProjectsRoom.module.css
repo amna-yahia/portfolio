@@ -6,7 +6,7 @@
 /* The page slides up like a sheet of paper. */
 .projects .page {
   translate: 0 100vh;
-  transition: translate 0.3s ease-in;
+  transition: translate 0.2s ease-in;
 }
 
 .projects[data-settled] .page {
