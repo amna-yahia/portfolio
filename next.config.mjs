@@ -1,5 +1,23 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+
+/** A few letters that change as soon as one of the prints does. */
+function editionOfPrints() {
+  const folder = new URL("public/art/prints/", import.meta.url);
+  const hash = createHash("sha256");
+  for (const file of readdirSync(folder).sort()) {
+    hash.update(readFileSync(new URL(file, folder)));
+  }
+  return hash.digest("hex").slice(0, 8);
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    // Part of every print's address. Without it, somebody who was here yesterday
+    // could see the old print on the wall and the new one in its room.
+    EDITION_OF_PRINTS: editionOfPrints(),
+  },
   images: {
     // AVIF first where the browser takes it, WebP otherwise.
     formats: ["image/avif", "image/webp"],

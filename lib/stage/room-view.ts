@@ -1,6 +1,8 @@
+import type { DrawingName } from "@/data/drawings";
 import type { RoomId } from "@/data/rooms";
 import { type Elements, partOf, requirePart } from "./elements";
-import { paint, paintVisiblePart, wipe } from "./paint";
+import { fetchFor, paint, paintVisiblePart, wipe } from "./paint";
+import { savesData } from "./prints";
 import { backdropAt, pictureAt, roomInFrame, type Shot } from "./shot";
 import type { WindowShape } from "./window-shape";
 
@@ -51,14 +53,20 @@ export class RoomView {
   }
 
   /**
-   * Hands the numbers of a shot to the stylesheet.
-   *
    * While the camera moves, the room is tucked into the opening of its frame at
    * a fraction of its size. Once you are inside it simply fills the window.
    */
   place(shot: Shot, where: "in its frame" | "in the window"): void {
+    const { layer, root } = this.elements;
+    this.arrange(shot);
+    layer.style.transform = where === "in its frame" ? roomInFrame(shot) : "";
+    root.toggleAttribute("data-placed", true);
+  }
+
+  /** Hands the numbers of a shot to the stylesheet. Other rooms don't notice. */
+  arrange(shot: Shot): void {
     const { picture, rest } = shot;
-    const { style } = this.elements.layer;
+    const { style } = this.element;
     this.fit();
     const lengths = {
       "--picture-width": picture.width,
@@ -72,8 +80,6 @@ export class RoomView {
     for (const [name, length] of Object.entries(lengths)) {
       style.setProperty(name, `${length}px`);
     }
-    style.transform = where === "in its frame" ? roomInFrame(shot) : "";
-    this.elements.root.toggleAttribute("data-placed", true);
 
     requirePart(this.element, "art").style.transform = pictureAt(shot, 1);
     const backdrop = partOf(this.element, "backdrop");
@@ -102,10 +108,26 @@ export class RoomView {
   }
 
   /**
-   * Paints the prints for the size they have once you are inside, one after the
-   * other. The ones further down can wait until the camera has arrived.
+   * Paints the prints for the size they have once you are inside. The ones
+   * further down can wait until the camera has arrived.
    */
   async paint(shot: Shot, which: "all" | "in view" = "all"): Promise<void> {
+    const jobs = this.jobsFor(shot, which);
+    for (const { canvas, options } of jobs) {
+      const isLate = canvas.dataset.late !== undefined;
+      if (!isLate) void paint(canvas, options); // these can travel together
+    }
+    for (const { canvas, options } of jobs) await paint(canvas, options);
+  }
+
+  /** Only gets the pictures. They are painted when somebody walks in. */
+  async fetch(shot: Shot): Promise<void> {
+    for (const { canvas, options } of this.jobsFor(shot, "all")) {
+      await fetchFor(canvas, options);
+    }
+  }
+
+  private jobsFor(shot: Shot, which: "all" | "in view") {
     const small = this.shape.small.matches;
     const density = Math.min(devicePixelRatio, small ? 2 : 3) * 1.3;
     const limit = small ? 2200 : 3400;
@@ -113,7 +135,7 @@ export class RoomView {
     const prints = this.prints.filter(
       ({ dataset }) => which === "all" || dataset.late === undefined,
     );
-    const jobs = prints.map((canvas) => {
+    return prints.map((canvas) => {
       const isBackdrop = canvas.dataset.part === "backdrop";
       const isPicture = canvas.closest('[data-part="art"]') !== null;
       const scale = isPicture
@@ -124,7 +146,7 @@ export class RoomView {
       return {
         canvas,
         options: {
-          src: this.drawingFor(canvas),
+          name: this.drawingFor(canvas),
           width: canvas.offsetWidth * scale,
           height: canvas.offsetHeight * scale,
           density,
@@ -133,10 +155,10 @@ export class RoomView {
         },
       };
     });
-    for (const { canvas, options } of jobs) await paint(canvas, options);
   }
 
   async sharpen(): Promise<void> {
+    if (savesData()) return; // it could take a larger print
     const sharp = partOf(this.element, "sharp");
     const print = requirePart(this.element, "art").querySelector("canvas");
     if (!(sharp instanceof HTMLCanvasElement) || !print) return;
@@ -164,8 +186,8 @@ export class RoomView {
     ];
   }
 
-  private drawingFor({ dataset }: HTMLCanvasElement): string {
+  private drawingFor({ dataset }: HTMLCanvasElement): DrawingName {
     const large = this.shape.small.matches ? undefined : dataset.printLarge;
-    return large ?? dataset.print!;
+    return (large ?? dataset.print) as DrawingName;
   }
 }

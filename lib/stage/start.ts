@@ -106,20 +106,24 @@ function followTheWindow(
   stage: Stage,
   signal: AbortSignal,
 ): void {
+  function paintAgain(): void {
+    if (signal.aborted) return;
+    void paintWall(elements, shape);
+    stage.repaint();
+  }
+
   let afterwards = 0;
   addEventListener(
     "resize",
     () => {
       stage.resize();
       clearTimeout(afterwards);
-      afterwards = window.setTimeout(() => {
-        if (signal.aborted) return;
-        void paintWall(elements, shape);
-        stage.repaint();
-      }, 250);
+      afterwards = window.setTimeout(paintAgain, 250);
     },
     { signal },
   );
+  // Only the prints that got lost on the way. What is painted already stays.
+  addEventListener("online", paintAgain, { signal });
 }
 
 /** The way back and the little plan step aside while you read. */

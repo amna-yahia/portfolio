@@ -4,17 +4,18 @@ import { Fragment, type KeyboardEvent, useEffect, useRef, useState } from "react
 import Print from "@/components/gallery/Print";
 import { rise } from "@/components/gallery/rise";
 import { type PrintName, stories, storiesHint } from "@/data/about";
+import type { DrawingName } from "@/data/drawings";
 import { vars } from "@/lib/css";
 import { onRoomEvent } from "@/lib/stage/room-events";
 import { idle } from "@/lib/stage/time";
-import { cutSwatch } from "@/lib/swatch";
+import { cutSwatch, fetchCloth } from "@/lib/swatch";
 import styles from "./AboutRoom.module.css";
 
 /** The page you see when you walk in, and again the next time you do. */
 const FIRST = stories[0].print;
 
 /** What part of each print is on its button: how large, and from where. */
-const BUTTONS: Record<PrintName, { print: string; zoom: string; left: string; top: string }> = {
+const BUTTONS: Record<PrintName, { print: DrawingName; zoom: string; left: string; top: string }> = {
   leopard: { print: "leopard-skin", zoom: "420%", left: "-110%", top: "-60%" },
   snake: { print: "scales", zoom: "300%", left: "-70%", top: "-40%" },
   zebra: { print: "zebra", zoom: "330%", left: "-20%", top: "-215%" },
@@ -22,8 +23,8 @@ const BUTTONS: Record<PrintName, { print: string; zoom: string; left: string; to
 
 /** Snake and zebra lie under the page. The leopard needs no swatch: it's the wall. */
 const SWATCHES = [
-  { name: "snake", src: "/art/scales.svg", repeat: 340, lie: "-2.4deg" },
-  { name: "zebra", src: "/art/zebra.svg", repeat: 520, lie: "-1.9deg" },
+  { name: "snake", print: "scales", repeat: 340, lie: "-2.4deg" },
+  { name: "zebra", print: "zebra", repeat: 520, lie: "-1.9deg" },
 ] as const;
 
 /** One page of paper with three covered buttons. Each one tells something else. */
@@ -39,10 +40,13 @@ export default function Stories() {
   useEffect(() => {
     const over = new AbortController();
 
+    function fetchAhead() {
+      for (const { print, repeat } of SWATCHES) void fetchCloth(print, repeat);
+    }
     async function cutAhead() {
-      for (const { name, src, repeat } of SWATCHES) {
+      for (const { name, print, repeat } of SWATCHES) {
         if (over.signal.aborted) return;
-        await cutSwatch(swatches.current.get(name)!, src, repeat);
+        await cutSwatch(swatches.current.get(name)!, print, repeat);
         await idle();
       }
     }
@@ -52,6 +56,7 @@ export default function Stories() {
       setWorn(FIRST);
     }
 
+    onRoomEvent(page.current!, "room:entered", fetchAhead, over.signal);
     onRoomEvent(page.current!, "room:ready", cutAhead, over.signal);
     onRoomEvent(page.current!, "room:left", startOver, over.signal);
     return () => over.abort();
@@ -63,7 +68,7 @@ export default function Stories() {
     const swatch = SWATCHES.find((one) => one.name === name);
     if (swatch) {
       const canvas = swatches.current.get(name)!;
-      await cutSwatch(canvas, swatch.src, swatch.repeat);
+      await cutSwatch(canvas, swatch.print, swatch.repeat);
     }
     if (latest.current === name) setWorn(name);
   }

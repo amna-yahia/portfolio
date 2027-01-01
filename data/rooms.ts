@@ -25,7 +25,6 @@ export type Box = readonly [
 export type Spot = { x: number; y: number; width: number };
 
 export type Piece = {
-  id: RoomId;
   title: string;
   /** The second line on the brass plate. */
   line: string;
@@ -47,13 +46,13 @@ export type Piece = {
   /** The part of that hole no carving reaches into. */
   clear: Box;
   oval?: boolean;
-  /** A picture without a frame. It hangs from a strap. */
-  bare?: boolean;
-  /** There is a second drawing with twice the tones, for when you walk up close. */
-  fine?: boolean;
   /** Which part of a tall picture to walk towards: 0 is the top, 1 the bottom. */
   aim?: number;
-};
+} & (
+  | { id: Exclude<RoomId, "beyond-frontend">; bare?: false }
+  /** A picture without a frame. It hangs from a strap. */
+  | { id: "beyond-frontend"; bare: true }
+);
 
 export const pieces: readonly Piece[] = [
   {
@@ -71,7 +70,6 @@ export const pieces: readonly Piece[] = [
     opening: [0.2325, 0.2081, 0.7623, 0.8059],
     clear: [0.2794, 0.2475, 0.7113, 0.7569],
     oval: true,
-    fine: true,
   },
   {
     id: "experience",
@@ -87,7 +85,6 @@ export const pieces: readonly Piece[] = [
     size: { width: 1347, height: 1613 },
     opening: [0.1081, 0.0884, 0.8977, 0.9137],
     clear: [0.1177, 0.0908, 0.8933, 0.9093],
-    fine: true,
   },
   {
     id: "projects",
@@ -103,7 +100,6 @@ export const pieces: readonly Piece[] = [
     size: { width: 1286, height: 1985 },
     opening: [0.1002, 0.1677, 0.8897, 0.8987],
     clear: [0.1259, 0.201, 0.8687, 0.8695],
-    fine: true,
     aim: 1,
   },
   {
@@ -136,7 +132,6 @@ export const pieces: readonly Piece[] = [
     size: { width: 1382, height: 1571 },
     opening: [0.1714, 0.1463, 0.8326, 0.8652],
     clear: [0.1714, 0.1463, 0.8319, 0.8645],
-    fine: true,
   },
   {
     id: "contact",

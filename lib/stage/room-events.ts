@@ -3,6 +3,8 @@
  * to do, like the covered buttons in About, listen for it.
  */
 type RoomEvent =
+  /** Somebody is on the way in, and what they see first is painted. */
+  | "room:entered"
   /** You are standing in the room, and its pictures are painted. */
   | "room:ready"
   /** You are gone, and nobody sees the room any more. */

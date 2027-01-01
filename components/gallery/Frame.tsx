@@ -88,26 +88,21 @@ export default function Frame({
           ) : (
             <>
               {/* On the wall lies the shadow of the whole frame, on the picture only that of the moulding. */}
-              <img
+              <Print
+                name={`frame-${piece.id}-cast`}
                 className={`${styles.cast} ${styles.far}`}
-                src={`/art/frame-${id}-cast.webp`}
-                alt=""
-                fetchPriority="low"
               />
               <span
                 className={styles.lip}
                 style={grow(opening, LIP, (LIP * size.width) / size.height)}
               />
               {picture}
-              <img
+              <Print
+                name={`frame-${piece.id}-shadow`}
                 className={`${styles.cast} ${styles.near}`}
-                src={`/art/frame-${id}-shadow.webp`}
-                alt=""
-                fetchPriority="low"
               />
               <Print
-                name={`frame-${id}`}
-                fine={piece.fine ? `fine/frame-${id}` : undefined}
+                name={`frame-${piece.id}`}
                 className={styles.moulding}
                 part="moulding"
               />

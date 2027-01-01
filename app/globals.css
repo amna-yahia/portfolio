@@ -1,3 +1,24 @@
+/* Until Gloock is here you see Times, made about as wide. Next.js does that too,
+   but with one size for all letters, and then my name is a sixth too wide. */
+@font-face {
+  font-family: "Gloock stand-in";
+  src: local("Times New Roman");
+  size-adjust: 115%;
+  ascent-override: 84.8%;
+  descent-override: 19.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Gloock stand-in";
+  src: local("Times New Roman");
+  unicode-range: U+41-5A; /* capitals */
+  size-adjust: 97%;
+  ascent-override: 100.5%;
+  descent-override: 23.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   --olive: #6c7212;
   --fuchsia: #9b0047;

@@ -1,5 +1,5 @@
 /** Phones and upright tablets. */
-export const SMALL =
+const SMALL =
   "(max-width: 639px), (max-width: 759px) and (max-aspect-ratio: 4/3), (max-aspect-ratio: 17/20)";
 
 /**

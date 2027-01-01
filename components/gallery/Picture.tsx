@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { profile } from "@/data/profile";
 import type { RoomId } from "@/data/rooms";
-import Painting from "./Painting";
 import styles from "./Picture.module.css";
 import Portrait from "./Portrait";
 import Print from "./Print";
@@ -15,16 +13,15 @@ import Print from "./Print";
 const pictures: Record<RoomId, (isInRoom: boolean) => ReactNode> = {
   about: (isInRoom) => (
     <>
-      {/* One skin, drawn three times: for the wall, for a phone up close, and for a large window. */}
       <Print
         name={isInRoom ? "leopard-skin-close" : "leopard-skin"}
-        large={isInRoom ? "fine/leopard-skin" : undefined}
+        large={isInRoom ? "leopard-skin-fine" : undefined}
         className={styles.backdrop}
         part="backdrop"
       />
       <span className={styles.art} data-part="art">
         <span className={styles.medal}>
-          <Portrait alt={isInRoom ? `Portrait of ${profile.name}` : ""} />
+          <Portrait isInRoom={isInRoom} />
         </span>
       </span>
     </>
@@ -45,9 +42,7 @@ const pictures: Record<RoomId, (isInRoom: boolean) => ReactNode> = {
 
   "beyond-frontend": (isInRoom) => (
     <span className={`${styles.art} ${styles.canvas}`} data-part="art">
-      {/* In the room the large one lies on top. Until it's here you see the one from the wall. */}
-      <Painting sizes="(max-width: 639px) 90vw, 24vw" />
-      {isInRoom && <Painting sizes="110vw" />}
+      <Print name="turned-painting" className={styles.print} isUnderText={isInRoom} />
     </span>
   ),
 

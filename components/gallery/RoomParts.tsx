@@ -52,7 +52,8 @@ const MINIATURE = 48;
  * so its miniature gets one of python, like the strap it hangs from.
  */
 function BackLink({ id }: { id: RoomId }) {
-  const { bare, oval, size, opening } = pieceOf(id);
+  const piece = pieceOf(id);
+  const { bare, oval, size, opening } = piece;
   const { width, height } = bare ? { width: 1, height: 1 } : size;
   const [left, top, right, bottom] = bare ? [0.2, 0.2, 0.8, 0.8] : opening;
   const scale = MINIATURE / Math.sqrt(width * height);
@@ -74,7 +75,10 @@ function BackLink({ id }: { id: RoomId }) {
         })}
       >
         <i />
-        <Print name={bare ? "scales" : `frame-${id}`} className={styles.print} />
+        <Print
+          name={piece.bare ? "scales" : `frame-${piece.id}`}
+          className={styles.print}
+        />
         <svg viewBox="0 0 19 15">
           <path d="M18 7.5H2M8 1.5C6.7 4.5 4.6 6.5 1.5 7.5 4.6 8.5 6.7 10.5 8 13.5" />
         </svg>

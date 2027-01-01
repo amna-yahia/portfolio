@@ -11,6 +11,8 @@ const gloock = Gloock({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-gloock",
+  adjustFontFallback: false,
+  fallback: ["Gloock stand-in"], // in globals.css
 });
 
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });

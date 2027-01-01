@@ -1,4 +1,5 @@
-import { loadDrawing } from "@/lib/stage/paint";
+import { type DrawingName, drawingOf } from "@/data/drawings";
+import { fetchPrint, letGo, pictureOf } from "@/lib/stage/prints";
 
 /** The size of a tooth of the pinking shears, in CSS pixels. */
 const TOOTH = 12;
@@ -8,6 +9,16 @@ const AIR = 30;
 /** How large each canvas was when it was cut. */
 const cut = new WeakMap<HTMLCanvasElement, string>();
 
+/** Dots per CSS pixel. */
+function densityOfCloth(): number {
+  return Math.min(devicePixelRatio, 2);
+}
+
+/** Only gets the print, so it is here by the time somebody wants a swatch of it. */
+export async function fetchCloth(name: DrawingName, repeat: number): Promise<void> {
+  await fetchPrint(name, repeat * densityOfCloth()).catch(() => {});
+}
+
 /**
  * Cuts a swatch out of a print: the cloth, its zigzag edge and its shadow in a
  * single picture, so moving it costs nothing.
@@ -16,18 +27,18 @@ const cut = new WeakMap<HTMLCanvasElement, string>();
  */
 export async function cutSwatch(
   canvas: HTMLCanvasElement,
-  src: string,
+  name: DrawingName,
   repeat: number,
 ): Promise<void> {
   const width = canvas.offsetWidth;
   const height = canvas.offsetHeight;
-  const density = Math.min(devicePixelRatio, 2);
+  const density = densityOfCloth();
   const size = [width, height, density].join();
   const isCut = canvas.width > 0 && cut.get(canvas) === size;
   if (!width || isCut) return;
 
-  const print = await loadDrawing(src).catch(() => null);
   const pen = canvas.getContext("2d");
+  const print = await pictureOf(name, repeat * density).catch(() => null);
   if (!print || !pen) return;
 
   canvas.width = width * density;
@@ -43,7 +54,8 @@ export async function cutSwatch(
   pen.clip(edge);
 
   // Every other repeat is turned over, so the print runs on across the joins.
-  const down = (repeat * print.naturalHeight) / print.naturalWidth;
+  const { size: whole } = drawingOf(name);
+  const down = (repeat * whole.height) / whole.width;
   for (let column = 0; column * repeat < width; column++) {
     for (let row = 0; row * down < height; row++) {
       pen.save();
@@ -56,6 +68,8 @@ export async function cutSwatch(
       pen.restore();
     }
   }
+
+  letGo(print);
 
   // The raw edge of the cloth.
   pen.strokeStyle = "#eee5ce";

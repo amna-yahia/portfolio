@@ -1,13 +1,21 @@
+import type { DrawingName } from "@/data/drawings";
 import type { RoomId } from "@/data/rooms";
 import { ENTRANCE, PATIENCE } from "@/lib/lights";
 import type { Elements } from "./elements";
-import { loadDrawing, paint } from "./paint";
+import { paint } from "./paint";
+import { enlargePhotos } from "./photos";
+import { savesData } from "./prints";
 import type { Stage } from "./stage";
 import { idle, wait } from "./time";
 import type { WindowShape } from "./window-shape";
 
-function wallDensity(shape: WindowShape): number {
-  return Math.min(devicePixelRatio, 3) * (shape.small.matches ? 1.5 : 2);
+/** On the way into a frame everything on the wall gets larger, so it needs dots to spare. */
+function densityOf({ dataset }: HTMLCanvasElement, shape: WindowShape): number {
+  const density = Math.min(devicePixelRatio, 3);
+  // On the densest phones nobody can tell more than this.
+  if (shape.small.matches) return Math.min(density * 1.5, 3.6);
+  // In a large window you pass close to the mouldings.
+  return density * (dataset.part === "moulding" ? 2.6 : 2);
 }
 
 function thoseInView<Found extends Element>(
@@ -30,10 +38,10 @@ export async function paintWall(
   await Promise.all(
     prints.map((canvas) =>
       paint(canvas, {
-        src: canvas.dataset.print!,
+        name: canvas.dataset.print as DrawingName,
         width: canvas.offsetWidth,
         height: canvas.offsetHeight,
-        density: wallDensity(shape),
+        density: densityOf(canvas, shape),
       }),
     ),
   );
@@ -49,9 +57,8 @@ export async function openTheWall(
   shape: WindowShape,
 ): Promise<void> {
   const page = document.documentElement;
-  // The painting comes from Wikimedia's server, so nobody waits for that one.
   const images = thoseInView(
-    elements.wall.querySelectorAll<HTMLImageElement>("img:not([data-late])"),
+    elements.wall.querySelectorAll<HTMLImageElement>("img"),
     elements,
   );
   const inView = Promise.allSettled([
@@ -70,10 +77,7 @@ export async function openTheWall(
   await everything;
 }
 
-/**
- * While nobody is waiting: paint the rooms, and then the frames once more in
- * twice as many tones, for when you pass close to them.
- */
+/** While nobody is waiting: get everything ready for whoever walks into a room. */
 export async function prepareQuietly(
   elements: Elements,
   shape: WindowShape,
@@ -89,12 +93,13 @@ export async function prepareQuietly(
     } while (stage.isMoving);
   }
 
+  // A phone paints a room only when you ask for it. The pictures can be there by then.
+  const how = shape.small.matches ? "fetch" : "paint";
+
   await idle();
   await stage.warmUp();
-  if (shape.small.matches) {
-    if (!savesData()) await fetchForTheRooms(elements, signal);
-    return;
-  }
+  if (how === "fetch" && savesData()) return;
+  void enlargePhotos(elements.wall);
 
   // The largest prints come first.
   const rooms: RoomId[] = [
@@ -108,48 +113,7 @@ export async function prepareQuietly(
   for (const id of rooms) {
     await untilQuiet();
     if (signal.aborted) return;
-    if (stage.isAtTheWall) await stage.prepare(id);
+    // From one room you can go straight to the next, so its pictures come all the same.
+    await stage.prepare(id, stage.isAtTheWall ? how : "fetch");
   }
-
-  if (savesData()) return;
-  const mouldings =
-    elements.wall.querySelectorAll<HTMLCanvasElement>("canvas[data-print-fine]");
-  for (const canvas of mouldings) {
-    const src = canvas.dataset.printFine!;
-    const isThere = await loadDrawing(src).catch(() => null);
-    await untilQuiet();
-    if (signal.aborted) return;
-    if (!isThere) continue;
-    canvas.dataset.print = src;
-    await paint(canvas, {
-      src,
-      width: canvas.offsetWidth,
-      height: canvas.offsetHeight,
-      density: wallDensity(shape) * 1.3,
-    });
-  }
-
-  await untilQuiet();
-  if (!signal.aborted) await stage.warmUp(); // the finer frames are new to the browser
-}
-
-/** A phone paints a room only when you ask for it. The drawings can be there by then. */
-async function fetchForTheRooms(
-  { rooms }: Elements,
-  signal: AbortSignal,
-): Promise<void> {
-  const prints = rooms.flatMap((room) => [
-    ...room.querySelectorAll<HTMLCanvasElement>("canvas[data-print]"),
-  ]);
-  for (const { dataset } of prints) {
-    if (signal.aborted) return;
-    await loadDrawing(dataset.print!).catch(() => null);
-  }
-}
-
-function savesData(): boolean {
-  const { connection } = navigator as Navigator & {
-    connection?: { saveData?: boolean };
-  };
-  return connection?.saveData === true;
 }

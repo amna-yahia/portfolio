@@ -1,5 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import FirstPictures from "@/components/gallery/FirstPictures";
+import { PortraitFirst } from "@/components/gallery/Portrait";
 import { profile, wallCard } from "@/data/profile";
 import { pathOf, pieceOf, pieces, type RoomId, WALL_PATH } from "@/data/rooms";
 import { linkPreview } from "@/lib/site";
@@ -39,5 +39,5 @@ export async function generateMetadata(
 /** Every address has a page of its own, but what you see is in the layout. */
 export default async function Page({ params }: PageProps) {
   const { room } = await params;
-  return <FirstPictures room={room?.[0] ?? null} />;
+  return room?.[0] === "about" && <PortraitFirst />;
 }

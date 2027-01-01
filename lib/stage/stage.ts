@@ -1,6 +1,7 @@
 import { pieceOf, type RoomId } from "@/data/rooms";
 import { type Elements, requirePart } from "./elements";
 import { holdCloseUp, HOMEWARD, roomFilm, TRIP, wallFilm } from "./film";
+import { enlargePhotos } from "./photos";
 import { tellRoom } from "./room-events";
 import { RoomView } from "./room-view";
 import { composeShot, scrolledRest, type Shot } from "./shot";
@@ -64,7 +65,7 @@ export class Stage {
     }
   }
 
-  /** Straight in, for an address that points to a room. Done once its picture is there. */
+  /** Straight in, for an address that points to a room. Done once all its prints are there. */
   async arrive(goal: RoomId): Promise<void> {
     this.overtake();
     await this.stepInside(this.roomFor(goal));
@@ -102,13 +103,13 @@ export class Stage {
     }
   }
 
-  /** Paints a room before anyone asks for it. */
-  prepare(id: RoomId): Promise<void> {
+  /** Paints a room before anyone asks for it, or only gets its pictures. */
+  prepare(id: RoomId, how: "paint" | "fetch" = "paint"): Promise<void> {
     const room = this.roomFor(id);
     const shot = this.measure(room);
     return room.whileLaidOut(() => {
-      room.place(shot, "in its frame");
-      return room.paint(shot);
+      room.arrange(shot);
+      return how === "paint" ? room.paint(shot) : room.fetch(shot);
     });
   }
 
@@ -283,9 +284,10 @@ export class Stage {
 
   private async stepInside(room: RoomView): Promise<void> {
     this.pickOut(room);
-    const isPainted = this.open(room, this.measure(room), "in the window");
+    const shot = this.measure(room);
+    void this.open(room, shot, "in the window");
     this.settle(room);
-    await isPainted;
+    await room.paint(shot);
   }
 
   /** Everything else on the wall makes way for this frame. */
@@ -294,12 +296,14 @@ export class Stage {
     root
       .querySelector("[data-piece][data-target]")
       ?.removeAttribute("data-target");
-    this.elements.pieceOf(room.id).toggleAttribute("data-target", true);
+    const piece = this.elements.pieceOf(room.id);
+    piece.toggleAttribute("data-target", true);
+    void enlargePhotos(piece);
     root.toggleAttribute("data-inside", true);
     this.here = room;
   }
 
-  private open(
+  private async open(
     room: RoomView,
     shot: Shot,
     where: "in its frame" | "in the window",
@@ -307,7 +311,8 @@ export class Stage {
     room.place(shot, where);
     this.elements.wall.inert = true;
     room.open();
-    return room.paint(shot, "in view");
+    await room.paint(shot, "in view");
+    tellRoom(room.element, "room:entered");
   }
 
   /** You are inside: the words come in. */

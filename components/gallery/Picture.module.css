@@ -1,7 +1,6 @@
 /* Sizes are relative to the opening, so the wall and the room show the same picture. */
 .art,
-.print,
-.painting {
+.print {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -13,8 +12,7 @@
   isolation: isolate;
 }
 
-.print,
-.painting {
+.print {
   object-fit: cover;
 }
 
@@ -124,27 +122,7 @@
     linear-gradient(90deg, #cfc3a8 0 19.1%, #857b6e 19.1% 81.3%, #cfc3a8 81.3%);
 }
 
-.painting {
-  opacity: 0;
-  transition: opacity 0.6s;
-}
-
-.painting[data-here] {
-  opacity: 1;
-}
-
-/* It's large and comes from far, so everything else goes first. */
-:root:not([data-lights="rising"], [data-lights="on"]) [data-stage="wall"] .painting {
-  display: none;
-}
-
 @media (scripting: none) {
-  :root:not([data-lights]) [data-stage="wall"] .painting,
-  .painting {
-    display: block;
-    opacity: 1;
-  }
-
   /* Nothing zooms, so the print fills the room as it is. */
   [data-inside]:not([data-placed]) .backdrop {
     width: 100%;

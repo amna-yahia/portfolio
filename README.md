@@ -18,7 +18,7 @@ There is no UI library and no animation library. The camera uses the browser's o
 
 - Every room is a page with its own address, like `/projects`. The wall and the rooms are rendered on the server, so you can read every room without JavaScript. Only two of the three stories in About me need it.
 - When you pick a frame, the camera moves into it while the address changes. Escape, back and forward turn it around, even halfway.
-- The frames and prints are SVG files with thousands of shapes. Each one is painted onto a canvas once, and after that it only moves.
+- The frames and animal prints are SVG files with thousands of shapes, too many for a browser to draw quickly. So it gets finished AVIF prints of them, in the size it needs. Each one is painted onto a canvas once, and after that it only moves.
 - If your system asks for less motion, rooms fade in and nothing flies.
 
 ## Where things live
@@ -28,13 +28,14 @@ There is no UI library and no animation library. The camera uses the browser's o
 | `app/` | Layout, metadata, the rooms' pages, the 404 page, sitemap, icon, global styles |
 | `components/gallery/` | The wall, the frames, and what every room shares |
 | `components/rooms/` | One component per room, and the parts only that room needs |
-| `data/` | The content: rooms, profile, about, experience, projects, beyond frontend, skills |
+| `data/` | The content: rooms, profile, about, experience, projects, beyond frontend, skills. `drawings.ts` lists the frames and prints |
 | `lib/stage/` | The camera: where it goes, how it moves, and when things are painted |
 | `lib/lights.ts` | The opening, the first time you visit |
 | `lib/lacing.ts` | How one thread runs through all the papers in Beyond frontend |
 | `lib/stripes.ts`, `lib/swatch.ts` | The zebra stripes in Skills and the cloth in About me, drawn in the browser |
 | `lib/resume.ts` | Finds the resume when the pages are built |
-| `public/art/` | Frames, prints and shadows. `fine/` has more detailed versions for up close |
+| `public/art/` | The drawings: frames, animal prints and shadows. `fine/` has more detailed versions, and `prints/` has what the browser gets |
+| `scripts/make-prints.mjs` | Makes everything in `public/art/prints/` |
 | `public/resume/` | The resume |
 
 To change what a room says, edit its file in `data/`.
@@ -55,7 +56,9 @@ The frames and prints are redrawn as vectors and recolored to fit the wall. The 
 
 The museum pieces are in the public domain, the photos are under the Unsplash license.
 
-The painting in Beyond frontend is not in this repo. It's loaded from Wikimedia Commons, and if it doesn't arrive, you see bare canvas instead.
+The painting is in the public domain too. The prints of it are made from the [full-size photo at Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cornelius_Norbertus_Gijsbrechts_-_Trompe_l%27oeil._The_Reverse_of_a_Framed_Painting_-_Google_Art_Project.jpg).
+
+After changing a drawing, run `node scripts/make-prints.mjs` with its name from `data/drawings.ts`, like `leopard`. Without a name it makes the prints that are missing. The prints of the four carved frames are made from the drawings in `fine/`, so change those too.
 
 ## Resume
 
@@ -72,7 +75,7 @@ pnpm dev
 
 Then open http://localhost:3000.
 
-`pnpm build` makes the production build, `pnpm typecheck` runs the type check on its own, and `pnpm test` checks the sums behind the camera and the thread.
+`pnpm build` makes the production build, `pnpm typecheck` runs the type check on its own, and `pnpm test` checks the sums behind the camera and the thread, and that no print is missing.
 
 ## Deploy
 

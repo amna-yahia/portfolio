@@ -1,10 +1,11 @@
 import Print from "@/components/gallery/Print";
+import type { DrawingName } from "@/data/drawings";
 import type { StillName } from "@/data/projects";
 import { vars } from "@/lib/css";
 import styles from "./Still.module.css";
 
 type Drawing = {
-  print: string;
+  print: DrawingName;
   ground: string;
   /** Width divided by height. */
   shape: number;
