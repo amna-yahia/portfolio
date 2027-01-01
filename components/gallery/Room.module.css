@@ -345,6 +345,11 @@
   z-index: 3;
 }
 
+/* This name hangs over other frames. They are links too, so the pointer goes through it. */
+.plan li:nth-child(4) a > span {
+  pointer-events: none;
+}
+
 .plan a:is(:hover, :focus-visible) > span {
   display: block;
 }

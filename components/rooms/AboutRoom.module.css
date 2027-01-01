@@ -30,6 +30,15 @@
   inset: 100% 0 -10px;
 }
 
+/* The names are above the plan here, so it's others that hang over frames. */
+.about [data-part="plan"] li:nth-child(4) a > span {
+  pointer-events: auto;
+}
+
+.about [data-part="plan"] li:is(:nth-child(2), :nth-child(5), :nth-child(6)) a > span {
+  pointer-events: none;
+}
+
 .about [data-part="scroll"] {
   overflow: clip;
 }
