@@ -37,6 +37,16 @@ function move(
   );
 }
 
+/**
+ * Nothing looks nearer or further away with this, because the wall is flat. It
+ * is there for Chrome. Before a camera can move in, Chrome draws everything on
+ * the wall again, as large as it will get. That took up to a quarter of a
+ * second and half a gigabyte, for things that rush past. With a perspective it
+ * can't tell how large they will get, and leaves them as they are. The prints
+ * have dots to spare, so they stay sharp.
+ */
+const AS_DRAWN = "perspective(100000px)";
+
 /** The camera and the frame. All of it is painted already, so it can start on the next frame. */
 export function wallFilm(
   camera: HTMLElement,
@@ -44,7 +54,7 @@ export function wallFilm(
   shot: Shot,
 ): Animation[] {
   const film = [
-    move(camera, (at) => cameraAt(shot, at)),
+    move(camera, (at) => `${AS_DRAWN} ${cameraAt(shot, at)}`),
     move(requirePart(piece, "art"), (at) => pictureAt(shot, at)),
   ];
 

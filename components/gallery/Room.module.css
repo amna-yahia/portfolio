@@ -35,6 +35,12 @@
   pointer-events: none;
 }
 
+/* Until you are there nobody sees what is in a room, so a second click on its
+   frame must not hit any of it. */
+.room:not([data-settled]) {
+  pointer-events: none;
+}
+
 .scroll {
   position: absolute;
   inset: 0;
@@ -81,7 +87,7 @@
   transition: opacity 0.3s;
 }
 
-.bar > * {
+.room[data-settled] .bar > * {
   pointer-events: auto;
 }
 

@@ -17,6 +17,30 @@
     radial-gradient(calc(24 * var(--u) + 2 * var(--e)) calc(30 * var(--u) + 18 * var(--e)) at calc(50% + 34 * var(--u)) calc(100% - 37 * var(--u) - 22 * var(--e)), #fff1c4a8 0, transparent 76%);
 }
 
+/* Close up, the graphics card needs other programs for the plaster than from
+   afar, and it takes a tenth of a second to make them. That would show in the
+   middle of the first walk. So it practises right after the lights have come up,
+   on a large piece that is far too faint to see. The size is uneven on purpose:
+   on a walk the edges hardly ever fall on whole dots either. */
+[data-lights="on"] .plaster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-blend-mode: inherit;
+  scale: 1.537;
+  opacity: 0.004;
+  visibility: hidden;
+  animation: practise 0.1s;
+}
+
+@keyframes practise {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
 /* The lights are off until the frames are ready. */
 .dusk {
   background: #15170a;

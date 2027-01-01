@@ -1,4 +1,4 @@
-import type { Piece, RoomId } from "@/data/rooms";
+import { type Piece, type RoomId, tuckOf } from "../../data/rooms.ts";
 import type { WindowShape } from "./window-shape";
 
 /**
@@ -44,6 +44,29 @@ type ShotInput = {
   /** How tall the papers of Beyond frontend are together. Only asked when needed. */
   papersHeight: () => number;
 };
+
+/**
+ * Where the frame of a piece hangs, and its opening. A frame that leans to the
+ * pointer would have to be put straight to measure it, and everybody would see
+ * that. So this works it out from the box around it, which doesn't lean.
+ */
+export function hang(
+  piece: Piece,
+  { left, top, width }: Omit<Rect, "height">,
+): Pick<ShotInput, "hanging" | "opening"> {
+  const height = (width * piece.size.height) / piece.size.width;
+  const tuck = tuckOf(piece);
+  const [from, above, to, below] = piece.opening;
+  return {
+    hanging: { left, top, width, height },
+    opening: {
+      left: left + (from - tuck) * width,
+      top: top + (above - tuck) * height,
+      width: (to - from + 2 * tuck) * width,
+      height: (below - above + 2 * tuck) * height,
+    },
+  };
+}
 
 /** A hair more than needed, so the edge of a frame never shows in a corner. */
 const MARGIN = 1.02;

@@ -4,7 +4,7 @@ import { holdCloseUp, HOMEWARD, roomFilm, TRIP, wallFilm } from "./film";
 import { enlargePhotos } from "./photos";
 import { tellRoom } from "./room-events";
 import { RoomView } from "./room-view";
-import { composeShot, scrolledRest, type Shot } from "./shot";
+import { composeShot, hang, scrolledRest, type Shot } from "./shot";
 import { idle, nextFrame, wait } from "./time";
 import type { WindowShape } from "./window-shape";
 
@@ -30,19 +30,22 @@ export class Stage {
   private extras: Animation[] = [];
   /** Goes up with every request, so an older one can tell it was overtaken. */
   private request = 0;
+  /** Whoever waits until nobody is on the way any more. */
+  private waiting: (() => void)[] = [];
 
   constructor(
     private readonly elements: Elements,
     private readonly shape: WindowShape,
   ) {}
 
-  /** Nobody is in a room or on the way to one. */
-  get isAtTheWall(): boolean {
-    return this.here === null && this.flight === null;
+  /** You are at the wall, or standing in a room. */
+  get isAtRest(): boolean {
+    return this.flight === null && (this.here?.isSettled ?? true);
   }
 
-  get isMoving(): boolean {
-    return this.flight !== null;
+  atRest(): Promise<void> {
+    if (this.isAtRest) return Promise.resolve();
+    return new Promise((done) => this.waiting.push(done));
   }
 
   goTo(goal: RoomId | null): void {
@@ -103,30 +106,23 @@ export class Stage {
     }
   }
 
-  /** Paints a room before anyone asks for it, or only gets its pictures. */
-  prepare(id: RoomId, how: "paint" | "fetch" = "paint"): Promise<void> {
+  /**
+   * Gets ready for somebody who may walk into this room. Stops when they walk,
+   * because the rest of it happens on the way. Returns whether it got to the end.
+   */
+  async prepare(id: RoomId, how: "fetch" | "paint"): Promise<boolean> {
+    if (!this.isAtRest) return false;
     const room = this.roomFor(id);
     const shot = this.measure(room);
-    return room.whileLaidOut(() => {
+    const tasks = room.whileLaidOut(() => {
       room.arrange(shot);
-      return how === "paint" ? room.paint(shot) : room.fetch(shot);
+      return room.tasks(shot, how);
     });
-  }
-
-  /**
-   * The first time the camera moves, the browser draws the whole wall again for
-   * it, and that takes a quarter of a second. So the camera is held at the very
-   * start of a flight for a moment, where nothing can be seen moving.
-   */
-  async warmUp(): Promise<void> {
-    if (!this.isAtTheWall || this.shape.calm.matches) return;
-    const room = this.roomFor("about");
-    const film = this.filmTheWall(room, this.measure(room));
-    film.forEach((animation) => animation.updatePlaybackRate(0.0001));
-    for (let held = 0; held < 420 && this.isAtTheWall; held += 60) {
-      await wait(60);
+    for (const task of tasks) {
+      await task();
+      if (!this.isAtRest) return false;
     }
-    film.forEach((animation) => animation.cancel());
+    return true;
   }
 
   dispose(): void {
@@ -134,6 +130,7 @@ export class Stage {
     this.flight?.film.forEach((animation) => animation.cancel());
     this.flight = null;
     this.here = null;
+    this.rest();
   }
 
   /* ---------- the four moves ---------- */
@@ -185,6 +182,8 @@ export class Stage {
 
     this.bringIntoView(room);
     this.unsettle(room);
+    // The browser draws the whole wall again for this, so do it while the room still covers it.
+    this.elements.wall.inert = false;
 
     if (calm.matches) {
       const fade = this.elements.layer.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -309,7 +308,6 @@ export class Stage {
     where: "in its frame" | "in the window",
   ): Promise<void> {
     room.place(shot, where);
-    this.elements.wall.inert = true;
     room.open();
     await room.paint(shot, "in view");
     tellRoom(room.element, "room:entered");
@@ -317,10 +315,14 @@ export class Stage {
 
   /** You are inside: the words come in. */
   private settle(room: RoomView): void {
+    const { wall } = this.elements;
+    if (wall.contains(document.activeElement)) room.takeFocus();
+    wall.inert = true;
     const shot = this.hold(room);
     room.element.toggleAttribute("data-settled", true);
     this.elements.root.removeAttribute("data-returning");
     void this.finish(room, shot, WORDS_ARRIVE);
+    this.rest();
   }
 
   /** Lets the room fill the window as it is now. */
@@ -358,6 +360,11 @@ export class Stage {
     this.here = null;
     tellRoom(room.element, "room:left");
     piece.querySelector("a")?.focus({ preventScroll: true });
+    this.rest();
+  }
+
+  private rest(): void {
+    this.waiting.splice(0).forEach((done) => done());
   }
 
   private overtake(): number {
@@ -380,20 +387,16 @@ export class Stage {
   }
 
   private measure(room: RoomView): Shot {
-    const piece = this.elements.pieceOf(room.id);
-    // No measuring while the frame is still being hung, or leans to the pointer.
-    for (const animation of piece.getAnimations()) {
+    const element = this.elements.pieceOf(room.id);
+    // The camera can't walk into a frame that is still being hung.
+    for (const animation of element.getAnimations()) {
       if (animation instanceof CSSAnimation) animation.finish();
     }
-    piece.toggleAttribute("data-measured", true);
-    const hanging = requirePart(piece, "hanging").getBoundingClientRect();
-    const opening = requirePart(piece, "opening").getBoundingClientRect();
-    piece.removeAttribute("data-measured");
 
+    const piece = pieceOf(room.id);
     return composeShot({
-      piece: pieceOf(room.id),
-      hanging,
-      opening,
+      piece,
+      ...hang(piece, placeOf(element)),
       view: this.elements.view,
       shape: this.shape,
       papersHeight: () =>
@@ -407,33 +410,31 @@ export class Stage {
     return getComputedStyle(this.elements.wall).overflowY === "auto";
   }
 
-  /** Behind the room, the wall scrolls to the frame you will come out of. */
+  /** Behind the room, the wall scrolls until all of the frame you will come out of is in the window. */
   private bringIntoView(room: RoomView): void {
     if (!this.wallScrolls) return;
-    const { target, view } = this.measure(room);
-    this.elements.wall.scrollTop += target.y - view.height / 2;
+    const { wall, view } = this.elements;
+    const piece = this.elements.pieceOf(room.id);
+    const { top } = piece.getBoundingClientRect();
+    const { bottom } = requirePart(piece, "plaque").getBoundingClientRect();
+    if (top >= 0 && bottom <= view.height) return;
+    wall.scrollTop += this.measure(room).target.y - view.height / 2;
   }
 
+  /** Only if the camera would end on something outside the window. */
   private async bringToTheMiddle(room: RoomView): Promise<void> {
-    const { wall } = this.elements;
-    const { calm, small } = this.shape;
-    const box = this.elements.pieceOf(room.id).getBoundingClientRect();
-    const distance = box.top + box.height / 2 - this.elements.view.height / 2;
-    // A phone draws a room only when you ask for it, and before the camera starts.
-    const drawn = small.matches ? this.prepare(room.id) : null;
-    const isFar = Math.abs(distance) > 40;
+    const { scrollTop } = this.elements.wall;
+    await nextFrame();
+    if (this.elements.wall.scrollTop !== scrollTop) await this.wallStops();
 
-    if (isFar) {
-      wall.scrollBy({
-        top: distance,
-        behavior: calm.matches ? "auto" : "smooth",
-      });
-    }
-    if (calm.matches) return;
-    await Promise.all([
-      isFar && this.wallStops(),
-      drawn && Promise.race([drawn, wait(420)]),
-    ]);
+    const shot = this.measure(room);
+    if (isInSight(shot)) return;
+    const { calm } = this.shape;
+    this.elements.wall.scrollBy({
+      top: shot.target.y - shot.view.height / 2,
+      behavior: calm.matches ? "auto" : "smooth",
+    });
+    if (!calm.matches) await this.wallStops();
   }
 
   /** A camera that starts while the wall still scrolls would aim at the wrong place. */
@@ -449,4 +450,25 @@ export class Stage {
       await nextFrame();
     }
   }
+}
+
+/**
+ * Where a piece has its place on the wall. While it steps aside or comes back
+ * it is a little smaller, around its middle, and this takes that out again.
+ */
+function placeOf(piece: HTMLElement) {
+  const { left, top, width, height } = piece.getBoundingClientRect();
+  const scale = parseFloat(getComputedStyle(piece).scale) || 1; // or "none"
+  const missing = (1 / scale - 1) / 2;
+  return {
+    left: left - width * missing,
+    top: top - height * missing,
+    width: width / scale,
+  };
+}
+
+/** Whether the window already shows all of what the camera will end on. */
+function isInSight({ target, view, zoom }: Shot): boolean {
+  const half = view.height / (2 * zoom);
+  return target.y - half >= 0 && target.y + half <= view.height;
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { type Piece, pieces } from "../../data/rooms.ts";
-import { cameraAt, composeShot, roomInFrame } from "./shot.ts";
+import { cameraAt, composeShot, hang, roomInFrame } from "./shot.ts";
 import type { WindowShape } from "./window-shape.ts";
 
 const WINDOWS = [
@@ -25,23 +25,14 @@ const shape: WindowShape = {
 function walkInto(piece: Piece, view: { width: number; height: number }) {
   const unit = Math.min(view.width / 100, view.height / 62.5);
   const { x, y, width } = piece.wide;
-  const hanging = {
+  const box = {
     left: (x - width / 2) * unit,
     top: y * unit,
     width: width * unit,
-    height: (width * unit * piece.size.height) / piece.size.width,
-  };
-  const [left, top, right, bottom] = piece.opening;
-  const opening = {
-    left: hanging.left + left * hanging.width,
-    top: hanging.top + top * hanging.height,
-    width: (right - left) * hanging.width,
-    height: (bottom - top) * hanging.height,
   };
   return composeShot({
     piece,
-    hanging,
-    opening,
+    ...hang(piece, box),
     view,
     shape,
     papersHeight: () => view.height,
@@ -85,6 +76,23 @@ test("up close, a room in its frame has exactly the size of the window", () => {
     assert.ok(Math.abs(zoom * scale - 1) < 1e-9);
     assert.ok(Math.abs(cameraX + zoom * roomX) < 0.01);
     assert.ok(Math.abs(cameraY + zoom * roomY) < 0.01);
+  }
+});
+
+test("a frame keeps its shape, and its picture is tucked under it on every side", () => {
+  const piece: Piece = {
+    ...pieces.find(({ id }) => id === "skills")!,
+    size: { width: 100, height: 200 },
+    opening: [0.1, 0.2, 0.9, 0.7],
+  };
+  const { hanging, opening } = hang(piece, { left: 10, top: 20, width: 1000 });
+  assert.deepEqual(hanging, { left: 10, top: 20, width: 1000, height: 2000 });
+
+  // Without the tuck the opening is at 110 and 420, and 800 by 1000 large. The
+  // tuck is 0.8 % of the frame on each side: 8 across and 16 up and down.
+  const expected = { left: 102, top: 404, width: 816, height: 1032 };
+  for (const [side, length] of Object.entries(expected)) {
+    assert.ok(Math.abs(opening[side as keyof typeof expected] - length) < 1e-9, side);
   }
 });
 

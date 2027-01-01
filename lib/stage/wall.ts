@@ -77,29 +77,58 @@ export async function openTheWall(
   await everything;
 }
 
-/** While nobody is waiting: get everything ready for whoever walks into a room. */
+/** Somebody who only passes a frame is gone by then. */
+const GLANCE = 80;
+
+/**
+ * Whoever points at a frame may walk in next, so the room behind it is painted.
+ * Painting all of them ahead of time would keep the graphics card busy for
+ * seconds, and a click in the middle of that would have to wait.
+ */
+function paintOnApproach(
+  { wall }: Elements,
+  stage: Stage,
+  signal: AbortSignal,
+): void {
+  let glance = 0;
+  function approach(piece?: HTMLElement | null): void {
+    clearTimeout(glance);
+    if (!piece) return;
+    const id = piece.dataset.piece as RoomId;
+    glance = window.setTimeout(() => void stage.prepare(id, "paint"), GLANCE);
+  }
+
+  wall.addEventListener(
+    "pointerover",
+    ({ target, relatedTarget, pointerType }) => {
+      if (pointerType === "touch") return; // it may only want to scroll
+      const piece = pieceAround(target);
+      if (piece !== pieceAround(relatedTarget)) approach(piece);
+    },
+    { signal },
+  );
+  wall.addEventListener("focusin", ({ target }) => approach(pieceAround(target)), {
+    signal,
+  });
+  approach(pieceAround(wall.querySelector("a:is(:hover, :focus-visible)")));
+}
+
+function pieceAround(target: EventTarget | null) {
+  return (target as Element | null)?.closest<HTMLElement>("[data-piece]");
+}
+
+/** While nobody is on the way: gets the pictures for all rooms. */
 export async function prepareQuietly(
   elements: Elements,
   shape: WindowShape,
   stage: Stage,
   signal: AbortSignal,
 ): Promise<void> {
-  async function untilQuiet(): Promise<void> {
-    do {
-      // The graphics card needs a moment for the last print, and the browser
-      // calls itself idle meanwhile. A click now would have to wait for it.
-      await wait(300);
-      await idle();
-    } while (stage.isMoving);
-  }
-
-  // A phone paints a room only when you ask for it. The pictures can be there by then.
-  const how = shape.small.matches ? "fetch" : "paint";
-
-  await idle();
-  await stage.warmUp();
-  if (how === "fetch" && savesData()) return;
+  if (savesData()) return;
+  await stage.atRest();
   void enlargePhotos(elements.wall);
+  // A phone has no pointer, and less memory. It paints a room on the way in.
+  if (!shape.small.matches) paintOnApproach(elements, stage, signal);
 
   // The largest prints come first.
   const rooms: RoomId[] = [
@@ -111,9 +140,12 @@ export async function prepareQuietly(
     "beyond-frontend",
   ];
   for (const id of rooms) {
-    await untilQuiet();
-    if (signal.aborted) return;
-    // From one room you can go straight to the next, so its pictures come all the same.
-    await stage.prepare(id, stage.isAtTheWall ? how : "fetch");
+    let isThere = false;
+    while (!isThere) {
+      await stage.atRest();
+      await idle();
+      if (signal.aborted) return;
+      isThere = await stage.prepare(id, "fetch");
+    }
   }
 }

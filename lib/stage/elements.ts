@@ -2,8 +2,6 @@ import type { RoomId } from "@/data/rooms";
 
 /** The parts of a frame or a room that the stage moves, paints or reads. */
 export type Part =
-  | "hanging"
-  | "opening"
   | "moulding"
   | "plaque"
   | "art"

@@ -106,8 +106,12 @@
   transition: opacity 0.45s;
 }
 
+/* They keep a layer of their own until you are home, or their frame would be
+   drawn again while it moves. This is too faint to see. At zero the browser
+   would only draw them when you leave, glow and all. */
 [data-inside] :is(.sign b, .cover b) {
-  opacity: 0;
+  opacity: 0.004;
+  will-change: opacity;
 }
 
 [data-returning] :is(.sign b, .cover b) {

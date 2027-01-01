@@ -11,6 +11,11 @@
   background: var(--olive);
 }
 
+/* On the way into one frame nobody can pick another. */
+[data-inside] .wall {
+  pointer-events: none;
+}
+
 /* The room behind the picture. While the camera moves it sits in the opening of
    a frame, at a fraction of its size. See RoomView.place(). */
 .layer {

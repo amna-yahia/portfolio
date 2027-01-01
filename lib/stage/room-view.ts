@@ -39,6 +39,10 @@ export class RoomView {
     this.element.removeAttribute("data-down");
     this.elements.layer.hidden = false;
     this.scroll.scrollTop = 0;
+    this.takeFocus();
+  }
+
+  takeFocus(): void {
     requirePart(this.element, "start").focus({ preventScroll: true });
   }
 
@@ -120,11 +124,11 @@ export class RoomView {
     for (const { canvas, options } of jobs) await paint(canvas, options);
   }
 
-  /** Only gets the pictures. They are painted when somebody walks in. */
-  async fetch(shot: Shot): Promise<void> {
-    for (const { canvas, options } of this.jobsFor(shot, "all")) {
-      await fetchFor(canvas, options);
-    }
+  /** What can be done before somebody walks in, one print at a time. */
+  tasks(shot: Shot, how: "paint" | "fetch"): (() => Promise<void>)[] {
+    return this.jobsFor(shot, "all").map(({ canvas, options }) => () =>
+      how === "paint" ? paint(canvas, options) : fetchFor(canvas, options),
+    );
   }
 
   private jobsFor(shot: Shot, which: "all" | "in view") {

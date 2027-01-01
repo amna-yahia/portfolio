@@ -1,4 +1,4 @@
-import { type Box, pathOf, type Piece } from "@/data/rooms";
+import { type Box, pathOf, type Piece, tuckOf } from "@/data/rooms";
 import { percent, vars } from "@/lib/css";
 import styles from "./Frame.module.css";
 import Picture from "./Picture";
@@ -8,12 +8,6 @@ import Print from "./Print";
 const LIP = 0.062;
 /** The shadow images have this much air around the frame. */
 const SHADOW_AIR = 0.12;
-
-/** The picture is tucked under its frame a little, so no gap can show. */
-function tuckOf(piece: Piece): number {
-  if (piece.bare) return 0;
-  return piece.oval ? 0.014 : 0.008;
-}
 
 function grow([left, top, right, bottom]: Box, x: number, y: number) {
   return {
@@ -55,11 +49,7 @@ export default function Frame({
   const { id, size, opening } = piece;
   const tuck = tuckOf(piece);
   const picture = (
-    <span
-      className={styles.opening}
-      data-part="opening"
-      style={grow(opening, tuck, tuck)}
-    >
+    <span className={styles.opening} style={grow(opening, tuck, tuck)}>
       <Picture room={id} />
     </span>
   );
@@ -73,11 +63,7 @@ export default function Frame({
       style={vars({ ...measurements(piece), "--i": order })}
     >
       <a className={styles.frame} href={pathOf(id)} data-room-link>
-        <span
-          className={styles.hanging}
-          data-part="hanging"
-          aria-hidden="true"
-        >
+        <span className={styles.hanging} aria-hidden="true">
           {piece.bare ? (
             <>
               {picture}

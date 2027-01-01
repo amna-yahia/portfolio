@@ -150,6 +150,12 @@ export const pieces: readonly Piece[] = [
   },
 ];
 
+/** The picture is tucked under its frame a little, so no gap can show. */
+export function tuckOf(piece: Piece): number {
+  if (piece.bare) return 0;
+  return piece.oval ? 0.014 : 0.008;
+}
+
 export function pieceOf(id: RoomId): Piece {
   return pieces.find((piece) => piece.id === id)!;
 }

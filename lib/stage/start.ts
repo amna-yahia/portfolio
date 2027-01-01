@@ -30,6 +30,7 @@ export function startGallery(root: HTMLElement): () => void {
   followTheAddress(root, follow, signal);
   followTheWindow(elements, shape, stage, signal);
   watchReading(elements, shape, signal);
+  holdTheTabKey(stage, signal);
   followTheTabKey(elements, signal);
   if (shape.hover.matches) leanToThePointer(elements, signal);
 
@@ -171,6 +172,20 @@ function watchReading(
       { signal },
     );
   }
+}
+
+/**
+ * On the way nobody sees where the focus goes, and the wall would scroll under
+ * the camera to follow it. So the Tab key has to wait until you are there.
+ */
+function holdTheTabKey(stage: Stage, signal: AbortSignal): void {
+  addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Tab" && !stage.isAtRest) event.preventDefault();
+    },
+    { signal },
+  );
 }
 
 /**
