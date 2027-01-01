@@ -317,6 +317,13 @@
   opacity: 0;
 }
 
+/* Too faint to see, but the browser draws it. See lib/lights.ts. */
+[data-lights="off"][data-drawn] .piece {
+  opacity: 0.004;
+  transition: none;
+  will-change: opacity, translate;
+}
+
 [data-lights="rising"] .piece {
   animation: hung 0.95s calc(0.5s + var(--i) * 0.11s) both var(--slow);
 }

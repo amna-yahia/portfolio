@@ -21,7 +21,11 @@ export default function Gallery({ wall, rooms }: GalleryProps) {
   useEffect(() => startGallery(root.current!), []);
 
   return (
-    <div ref={root} data-inside={isInside || undefined}>
+    <div
+      ref={root}
+      data-inside={isInside || undefined}
+      data-placed={!isInside || undefined} // only a room has to be placed first
+    >
       <main className={styles.camera} data-stage="camera">
         <div className={styles.wall} data-stage="wall" inert={isInside}>
           {wall}

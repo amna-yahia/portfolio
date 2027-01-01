@@ -63,6 +63,7 @@ export async function openTheWall(
 
   // The time since the visitor asked for the page, not since this script came.
   await Promise.race([inView, wait(PATIENCE - performance.now())]);
+  await window.framesAreDrawn;
   if (page.dataset.lights === "off") page.dataset.lights = "rising";
   if (page.dataset.lights === "rising") await wait(ENTRANCE);
   page.dataset.lights = "on";

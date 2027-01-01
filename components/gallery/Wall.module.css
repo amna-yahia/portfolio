@@ -219,6 +219,13 @@
   opacity: 0;
 }
 
+/* Drawn in the dark already, like the frames. */
+[data-lights="off"][data-drawn] .scene [data-aside] {
+  opacity: 0.004;
+  transition: none;
+  will-change: opacity, translate;
+}
+
 /* The name is there from the first moment. The light only has to find it. */
 [data-lights="off"] .name span {
   opacity: 0.14;
